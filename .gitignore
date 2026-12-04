@@ -1,2 +1,5 @@
-# cache and other artifacts produced by Lean's Lake build tool
+# Lake build artifacts and packages
 .lake/
+*.olean
+*.ilean
+*.c
