@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Verify Lean and Lake toolchain
+        run: |
+          lean --version
+          lake --version
+
+      - name: Cache Lake packages and dependencies build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/packages
+            .lake/build
+            .lake/packages/*/.lake
+          key: ${{ runner.os }}-lake-deps-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.lean') }}
+          restore-keys: |
+            ${{ runner.os }}-lake-deps-
+
+      - name: Fetch Lake packages
+        run: |
+          lake update -v || true
+
+      - name: Build Dependencies (Batteries, Aesop, Plausible)
+        run: |
+          lake build batteries aesop plausible
+
+      - name: Run Phosphene DFT Verification Gate
+        run: ./scripts/verify.sh
