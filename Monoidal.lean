@@ -3,6 +3,7 @@ import Monoidal.Morphism
 import Monoidal.Functor
 import Monoidal.NatTrans
 import Monoidal.Product
+import Monoidal.Coherence
 import Monoidal.Category
 import Monoidal.Preorder
 
@@ -15,6 +16,7 @@ Formalized monoidal category theory in Lean 4:
 - `Monoidal.Functor`: Prefunctors, Semifunctors, Functors, and functorial composition.
 - `Monoidal.NatTrans`: Natural transformations, vertical/horizontal composition, and the Godement Interchange 2-calculus.
 - `Monoidal.Product`: Product categories, Bifunctors, and Mac Lane factorization.
-- `Monoidal.Category`: Unified Category signatures, natural isomorphisms, and MonoidalCategory structure.
+- `Monoidal.Coherence`: Mac Lane Chapter VII Monoidal Categories (HasTensor, HasAssociator, HasUnitors, HasPentagon, HasTriangle, Kelly).
+- `Monoidal.Category`: Unified Category signatures, natural isomorphisms, and legacy MonoidalCategory facade.
 - `Monoidal.Preorder`: Thin categories, preorders, and ordered monoids.
 -/
