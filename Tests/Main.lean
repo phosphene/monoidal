@@ -8,7 +8,7 @@ import Tests.Laws.Primitive
 import Tests.Independence
 import Tests.Diamonds
 
--- Import all Tier 1 reflection tests from their new canonical location
+-- Import all Tier 1 reflection tests
 import Tests.Reflection.Reflection
 import Tests.Reflection.Primitive
 import Tests.Reflection.MorphismFunctor
@@ -19,6 +19,7 @@ import Tests.Reflection.BinaryWords
 import Tests.Reflection.InternalMonoid
 import Tests.Reflection.Action
 import Tests.Reflection.Simplicial
+import Tests.Reflection.Limit
 
 open Lean Phosphene.Audit Phosphene.Testing Phosphene.Testing.Laws
 
@@ -64,6 +65,7 @@ def main : IO UInt32 := do
     IO.println "  [PASS] Mac Lane Chapter VII §3 Internal Monoids, MonoidHom, Mon_B, and Forgetful Functor verified"
     IO.println "  [PASS] Mac Lane Chapter VII §4 Actions, Module Objects, cLact, and Regular Representations verified"
     IO.println "  [PASS] Mac Lane Chapter VII §5 Simplicial Category Δ, Operators, Identities, and Universal Monoid verified"
+    IO.println "  [PASS] Mac Lane Chapter IX Special Limits (Opposite, Filtered, Dinatural, Wedges, Ends, Coends) verified"
 
     IO.println "============================================================"
     IO.println "=== ALL PHOSPHENE MONOIDAL DFT GATES VERIFIED NATIVELY   ==="
