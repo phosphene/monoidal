@@ -1,6 +1,7 @@
 import Monoidal.Test.Tier1_Reflection
 import Monoidal.Test.Tier1_Primitive
 import Monoidal.Test.Tier1_MorphismFunctor
+import Monoidal.Test.Tier1_NatTrans
 
 def main : IO Unit := do
   IO.println "=== Running Monoidal Test Suite ==="
@@ -8,3 +9,4 @@ def main : IO Unit := do
   IO.println "  [PASS] Preorder thin category and additive OrderedMonoid instance verified"
   IO.println "  [PASS] Primitive decomposition (Quiver, HasId, HasComp, IsAssociative, Semicategory) verified"
   IO.println "  [PASS] Morphism classes (Iso, IsMono, IsEpi) and Functor primitives (Prefunctor, Semifunctor, Functor) verified"
+  IO.println "  [PASS] Natural transformations, vertical/horizontal composition, and Godement Interchange Law verified"
