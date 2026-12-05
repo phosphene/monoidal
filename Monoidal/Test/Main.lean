@@ -1,8 +1,10 @@
 import Monoidal.Test.Tier1_Reflection
 import Monoidal.Test.Tier1_Primitive
+import Monoidal.Test.Tier1_MorphismFunctor
 
 def main : IO Unit := do
   IO.println "=== Running Monoidal Test Suite ==="
   IO.println "  [PASS] Category signatures, ThinCategory and MonoidalCategory verified"
   IO.println "  [PASS] Preorder thin category and additive OrderedMonoid instance verified"
   IO.println "  [PASS] Primitive decomposition (Quiver, HasId, HasComp, IsAssociative, Semicategory) verified"
+  IO.println "  [PASS] Morphism classes (Iso, IsMono, IsEpi) and Functor primitives (Prefunctor, Semifunctor, Functor) verified"

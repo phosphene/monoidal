@@ -1,4 +1,6 @@
 import Monoidal.Primitive
+import Monoidal.Morphism
+import Monoidal.Functor
 import Monoidal.Category
 import Monoidal.Preorder
 
@@ -7,6 +9,8 @@ import Monoidal.Preorder
 
 Formalized monoidal category theory in Lean 4:
 - `Monoidal.Primitive`: Atomic categorical primitives (Quiver, HasId, HasComp, IsAssociative, IsUnital, Semicategory).
+- `Monoidal.Morphism`: Invertibility and cancellation (Iso, IsMono, IsEpi).
+- `Monoidal.Functor`: Prefunctors, Semifunctors, Functors, and functorial composition.
 - `Monoidal.Category`: Unified Category signatures, natural isomorphisms, and MonoidalCategory structure.
 - `Monoidal.Preorder`: Thin categories, preorders, and ordered monoids.
 -/
