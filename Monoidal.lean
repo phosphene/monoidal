@@ -5,6 +5,7 @@ import Monoidal.NatTrans
 import Monoidal.Product
 import Monoidal.Coherence
 import Monoidal.InternalMonoid
+import Monoidal.Action
 import Monoidal.Category
 import Monoidal.Preorder
 
@@ -19,6 +20,7 @@ Formalized monoidal category theory in Lean 4:
 - `Monoidal.Product`: Product categories, Bifunctors, and Mac Lane factorization.
 - `Monoidal.Coherence`: Mac Lane Chapter VII Monoidal Categories (HasTensor, HasAssociator, HasUnitors, HasPentagon, HasTriangle, Kelly, BinaryWords).
 - `Monoidal.InternalMonoid`: Mac Lane Chapter VII §3 Internal Monoids (MonoidIn B, MonoidHom, Category (MonoidIn B), Forgetful Functor).
+- `Monoidal.Action`: Mac Lane Chapter VII §4 Actions and Modules (LeftAction, RightAction, LeftActionHom, Category (LeftAction M), Regular representations).
 - `Monoidal.Category`: Unified Category signatures, natural isomorphisms, and legacy MonoidalCategory facade.
 - `Monoidal.Preorder`: Thin categories, preorders, and ordered monoids.
 -/
