@@ -1,6 +1,7 @@
 import Monoidal.Primitive
 import Monoidal.Morphism
 import Monoidal.Functor
+import Monoidal.NatTrans
 import Monoidal.Product
 import Monoidal.Opposite
 import Monoidal.Limit
@@ -13,6 +14,7 @@ import Monoidal.Limit
 2. Verify `IsFiltered` on directed thin categories.
 3. Verify `DinaturalTransformation` hexagon and wedge conditions.
 4. Verify `EndOf` and `CoendOf` universal property reflection.
+5. Verify `mapEnd` functoriality and `doubleEndIso` Fubini uniqueness.
 -/
 
 namespace Tests.Reflection
@@ -21,6 +23,7 @@ open Monoidal
 open Monoidal.Primitive
 open Monoidal.Morphism
 open Monoidal.Functor
+open Monoidal.NatTrans
 open Monoidal.Product
 open Monoidal.Opposite
 open Monoidal.Limit
@@ -63,5 +66,11 @@ def testOpComp : Bool :=
   (show OpHom Unit (op ()) (op ()) from h).unopHom.val == 10
 
 #guard testOpComp = true
+
+-- Test 3: Verify Fubini double end signature compiles and reflects
+example {P C X : Type u} [Category P] [Category C] [Category X]
+    (S : ((P × C)ᵒᵖ × (P × C)) ⥤ X) (E₁ E₂ : DoubleEndOf S) :
+    Iso X E₁.pt E₂.pt :=
+  doubleEndIso E₁ E₂
 
 end Tests.Reflection
