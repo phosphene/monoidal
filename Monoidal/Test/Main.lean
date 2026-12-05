@@ -6,6 +6,7 @@ import Monoidal.Test.Tier1_Product
 import Monoidal.Test.Tier1_Coherence
 import Monoidal.Test.Tier1_BinaryWords
 import Monoidal.Test.Tier1_InternalMonoid
+import Monoidal.Test.Tier1_Action
 
 def main : IO Unit := do
   IO.println "=== Running Monoidal Test Suite ==="
@@ -18,3 +19,4 @@ def main : IO Unit := do
   IO.println "  [PASS] Mac Lane Chapter VII Monoidal Coherence (Tensor, Associator, Unitors, Pentagon, Triangle, Kelly) verified"
   IO.println "  [PASS] Mac Lane Chapter VII §2 Binary Words, Rank metric, and Free Category verified"
   IO.println "  [PASS] Mac Lane Chapter VII §3 Internal Monoids, MonoidHom, Mon_B, and Forgetful Functor verified"
+  IO.println "  [PASS] Mac Lane Chapter VII §4 Actions, Module Objects, cLact, and Regular Representations verified"
