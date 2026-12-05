@@ -33,3 +33,5 @@ Every commit submitted to `main` must pass all four gates via `./scripts/verify.
   - `sorryAx` (Strictly forbidden: any occurrence fails CI).
   - `Lean.ofReduceBool` (Prohibited: `native_decide` dynamic computation escapes are rejected; only kernel `decide` or `rfl` permitted).
 - Only standard Lean foundational axioms (such as `Quot.sound`, `propext`, `Classical.choice`) are permissible when required.
+
+- **[`docs/LAW_TESTING_GENEALOGY.md`](LAW_TESTING_GENEALOGY.md)** — Architectural decision record tracing the 25-year genealogy of algebraic law testing (QuickCheck, Conal Elliott's `checkers`, Scala `Discipline`, and Haskell `quickcheck-classes`), detailing why atomic non-inheriting `Laws` packets supersede shadow DAG flattening.
