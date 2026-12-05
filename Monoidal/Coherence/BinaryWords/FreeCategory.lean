@@ -7,6 +7,7 @@ import Monoidal.Coherence.Associator
 import Monoidal.Coherence.Unitors
 import Monoidal.Coherence.Pentagon
 import Monoidal.Coherence.Triangle
+import Monoidal.Coherence.Basic
 import Monoidal.Coherence.BinaryWords.Syntax
 
 universe v u
@@ -136,6 +137,9 @@ instance : HasPentagon Word where
 
 instance : HasTriangle Word where
   triangle _ _ := WordHom.subsingleton _ _ _ _
+
+/-- The free category on one generator forms a full monoidal category. -/
+instance : MonoidalCategory Word where
 
 /-- Mac Lane's Coherence Principle for the free word category:
 Every diagram of formal binary words of the same length commutes. -/

@@ -6,7 +6,7 @@ import Monoidal.Coherence
 import Monoidal.Coherence.BinaryWords
 
 /-!
-# Monoidal.Test.Tier1_BinaryWords (Mac Lane Binary Words and Coherence Verification)
+# Tests.Reflection_BinaryWords (Mac Lane Binary Words and Coherence Verification)
 
 ## Verification Intent
 1. Verify length and rank metric computations for binary words of varying shapes.
@@ -15,7 +15,7 @@ import Monoidal.Coherence.BinaryWords
 4. Verify evalObj substitution on a concrete object in the additive group monoidal category.
 -/
 
-namespace Monoidal.Test.Tier1_BinaryWords
+namespace Tests.Reflection_BinaryWords
 
 open Monoidal.Primitive
 open Monoidal.Morphism
@@ -114,4 +114,4 @@ def testEvalObj : Bool :=
 
 #guard testEvalObj = true
 
-end Monoidal.Test.Tier1_BinaryWords
+end Tests.Reflection_BinaryWords

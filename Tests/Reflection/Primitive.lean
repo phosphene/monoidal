@@ -1,7 +1,7 @@
 import Monoidal.Primitive
 
 /-!
-# Monoidal.Test.Tier1_Primitive (Primitive Isolation & Tension Verification)
+# Tests.Reflection_Primitive (Primitive Isolation & Tension Verification)
 
 ## Verification Intent
 Demonstrate compile-time `#guard` verification of each isolated primitive:
@@ -11,7 +11,7 @@ Demonstrate compile-time `#guard` verification of each isolated primitive:
 4. Synthesis of `Category` from primitives for a 1-object Monoid.
 -/
 
-namespace Monoidal.Test.Tier1_Primitive
+namespace Tests.Reflection_Primitive
 
 open Monoidal.Primitive
 
@@ -123,4 +123,4 @@ def testCategoryIdentity : Bool :=
 
 #guard testCategoryIdentity = true
 
-end Monoidal.Test.Tier1_Primitive
+end Tests.Reflection_Primitive
