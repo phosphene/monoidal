@@ -4,6 +4,7 @@ import Monoidal.Coherence.Unitors
 import Monoidal.Coherence.Pentagon
 import Monoidal.Coherence.Triangle
 import Monoidal.Coherence.Kelly
+import Monoidal.Coherence.BinaryWords
 
 universe v u
 
@@ -23,6 +24,8 @@ A monoidal category is assembled from atomic primitives and coherence layers:
 4. `HasPentagon`: Mac Lane's 5-cycle pentagon identity (VII.1.5).
 5. `HasTriangle`: Mac Lane's triangular unit compatibility identity (VII.1.7).
 6. `Kelly`: Kelly's 1964 reduction of redundant unit axioms.
+7. `BinaryWords`: Mac Lane's syntactic free monoidal category $\mathcal{W}$, rank metric $\varrho(w)$,
+   and coherence diagram commutativity (VII.2).
 -/
 
 namespace Monoidal.Coherence
