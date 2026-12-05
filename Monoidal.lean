@@ -1,10 +1,12 @@
+import Monoidal.Primitive
 import Monoidal.Category
 import Monoidal.Preorder
 
 /-!
-# Monoidal (Formalized Monoidal Category Theory in Lean 4)
+# Monoidal (Root Library Facade)
 
-Formalized monoidal category theory engineered under Phosphene Design for Testability (DFT):
-- `Monoidal.Category`: Monoidal category structures, associators, unitors, and Mac Lane pentagon/triangle coherence.
-- `Monoidal.Preorder`: Monoidal preorders, thin categories, and poset-enriched foundations.
+Formalized monoidal category theory in Lean 4:
+- `Monoidal.Primitive`: Atomic categorical primitives (Quiver, HasId, HasComp, IsAssociative, IsUnital, Semicategory).
+- `Monoidal.Category`: Unified Category signatures, natural isomorphisms, and MonoidalCategory structure.
+- `Monoidal.Preorder`: Thin categories, preorders, and ordered monoids.
 -/
