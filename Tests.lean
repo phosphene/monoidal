@@ -14,3 +14,4 @@ import Tests.Reflection.BinaryWords
 import Tests.Reflection.InternalMonoid
 import Tests.Reflection.Action
 import Tests.Reflection.Simplicial
+import Tests.Reflection.Limit
