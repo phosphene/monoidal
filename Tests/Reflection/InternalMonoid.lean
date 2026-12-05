@@ -4,21 +4,19 @@ import Monoidal.Functor
 import Monoidal.Product
 import Monoidal.Coherence
 import Monoidal.InternalMonoid
-import Monoidal.Action
 
 /-!
-# Monoidal.Test.Tier1_Action (Monoid Actions and Modules Verification)
+# Tests.Reflection_InternalMonoid (Internal Monoid Verification)
 
 ## Verification Intent
-1. Construct monoidal category on Unit with additive (Int, +).
-2. Construct trivial internal monoid M.
-3. Construct LeftAction M and RightAction M.
-4. Verify regular representations leftRegular and rightRegular.
-5. Verify LeftActionHom identity, composition, and Category (LeftAction M).
-6. Verify forgetful functor U : M-LAct ⥤ B.
+1. Construct a concrete monoidal category on Unit with additive integers (Int, +).
+2. Construct the terminal internal monoid in this category with zero multiplication and zero unit.
+3. Verify associativity diagram (1) and unit diagrams (2) at compile time.
+4. Verify MonoidHom identity, composition, and Category (MonoidIn B) instance.
+5. Verify forgetful functor U : Mon_B ⥤ B.
 -/
 
-namespace Monoidal.Test.Tier1_Action
+namespace Tests.Reflection_InternalMonoid
 
 open Monoidal.Primitive
 open Monoidal.Morphism
@@ -26,7 +24,6 @@ open Monoidal.Functor
 open Monoidal.Product
 open Monoidal.Coherence
 open Monoidal.InternalMonoid
-open Monoidal.Action
 
 -- Category on Unit with (Int, +) morphisms
 structure IntHom (X Y : Unit) where
@@ -90,38 +87,40 @@ instance : HasUnitors Unit where
   left_naturality _ := by dsimp [HasComp.comp, tensorHom, HasTensor.tensor, unitTensor, HasId.id]; congr 1; omega
   right_naturality _ := by dsimp [HasComp.comp, tensorHom, HasTensor.tensor, unitTensor, HasId.id]; congr 1; omega
 
--- Trivial monoid on ()
+-- Internal Monoid on () with multiplication 0 and unit 0
 def trivialMonoid : MonoidIn Unit where
   carrier := ()
   mul := ⟨0⟩
   unit := ⟨0⟩
-  assoc := by dsimp [HasComp.comp, tensorHom, HasTensor.tensor, unitTensor, HasAssociator.associator, HasId.id]
-  left_unit := by dsimp [HasComp.comp, tensorHom, HasTensor.tensor, unitTensor, HasUnitors.leftUnitor, HasId.id]
-  right_unit := by dsimp [HasComp.comp, tensorHom, HasTensor.tensor, unitTensor, HasUnitors.rightUnitor, HasId.id]
+  assoc := by
+    dsimp [HasComp.comp, tensorHom, HasTensor.tensor, unitTensor, HasAssociator.associator, HasId.id]
+  left_unit := by
+    dsimp [HasComp.comp, tensorHom, HasTensor.tensor, unitTensor, HasUnitors.leftUnitor, HasId.id]
+  right_unit := by
+    dsimp [HasComp.comp, tensorHom, HasTensor.tensor, unitTensor, HasUnitors.rightUnitor, HasId.id]
 
--- Test 1: Left and Right regular representations
-def testRegular : Bool :=
-  let L := leftRegular trivialMonoid
-  let R := rightRegular trivialMonoid
-  L.carrier == () && L.act.val == 0 && R.carrier == () && R.act.val == 0
+-- Test 1: Compile-time verification of monoid structure
+def testMonoidCarrier : Bool :=
+  let M := trivialMonoid
+  M.carrier == () && M.mul.val == 0 && M.unit.val == 0
 
-#guard testRegular = true
+#guard testMonoidCarrier = true
 
--- Test 2: Morphisms of actions
-def testActionHom : Bool :=
-  let L := leftRegular trivialMonoid
-  let idHom := LeftActionHom.id L
-  idHom.hom.val == 0
+-- Test 2: Monoid morphism from trivialMonoid to trivialMonoid
+def idMonoidHom : MonoidHom trivialMonoid trivialMonoid := MonoidHom.id trivialMonoid
 
-#guard testActionHom = true
+def testMonoidHom : Bool :=
+  (idMonoidHom.hom.val == 0)
 
--- Test 3: Forgetful functor from cLact to B
+#guard testMonoidHom = true
+
+-- Test 3: Forgetful functor extraction
 def testForget : Bool :=
-  let L := leftRegular trivialMonoid
-  let U := forget trivialMonoid
-  let carrierExtracted := U.obj L
-  carrierExtracted == ()
+  let U := forget Unit
+  let objExtracted := U.obj trivialMonoid
+  let arrExtracted := U.map idMonoidHom
+  objExtracted == () && arrExtracted.val == 0
 
 #guard testForget = true
 
-end Monoidal.Test.Tier1_Action
+end Tests.Reflection_InternalMonoid

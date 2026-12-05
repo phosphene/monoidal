@@ -8,17 +8,17 @@ import Tests.Laws.Primitive
 import Tests.Independence
 import Tests.Diamonds
 
--- Import all existing Tier 1 reflection tests so they run in the test-runner
-import Monoidal.Test.Tier1_Reflection
-import Monoidal.Test.Tier1_Primitive
-import Monoidal.Test.Tier1_MorphismFunctor
-import Monoidal.Test.Tier1_NatTrans
-import Monoidal.Test.Tier1_Product
-import Monoidal.Test.Tier1_Coherence
-import Monoidal.Test.Tier1_BinaryWords
-import Monoidal.Test.Tier1_InternalMonoid
-import Monoidal.Test.Tier1_Action
-import Monoidal.Test.Tier1_Simplicial
+-- Import all Tier 1 reflection tests from their new canonical location
+import Tests.Reflection.Reflection
+import Tests.Reflection.Primitive
+import Tests.Reflection.MorphismFunctor
+import Tests.Reflection.NatTrans
+import Tests.Reflection.Product
+import Tests.Reflection.Coherence
+import Tests.Reflection.BinaryWords
+import Tests.Reflection.InternalMonoid
+import Tests.Reflection.Action
+import Tests.Reflection.Simplicial
 
 open Lean Phosphene.Audit Phosphene.Testing Phosphene.Testing.Laws
 

@@ -4,7 +4,7 @@ import Monoidal.Functor
 import Monoidal.NatTrans
 
 /-!
-# Monoidal.Test.Tier1_NatTrans (Natural Transformation & Godement Verification)
+# Tests.Reflection_NatTrans (Natural Transformation & Godement Verification)
 
 ## Verification Intent
 1. Construct explicit functors and a natural transformation on the additive monoid category.
@@ -14,7 +14,7 @@ import Monoidal.NatTrans
 5. Verify `NatIso` invertibility and component reflection.
 -/
 
-namespace Monoidal.Test.Tier1_NatTrans
+namespace Tests.Reflection_NatTrans
 
 open Monoidal.Primitive
 open Monoidal.Morphism
@@ -58,14 +58,14 @@ instance : IsUnital.{0, 0} Unit where
 instance : Category.{0, 0} Unit where
 
 -- Identity functor on Unit (Int, +)
-def idF : Unit ⥤ Unit := Functor.id Unit
+def idF : Unit ⥤ Unit := Monoidal.Functor.id Unit
 
 -- Shift natural transformation: on a commutative monoid, any constant element k
 -- satisfies naturality f + k = k + f!
 def shiftNatTrans (k : Int) : idF ⟹ idF where
   app _ := ⟨k⟩
   naturality f := by
-    dsimp [idF, Functor.id, HasComp.comp]
+    dsimp [idF, Monoidal.Functor.id, HasComp.comp]
     congr 1
     exact Int.add_comm f.val k
 
@@ -114,4 +114,4 @@ def testNatIso : Bool :=
 
 #guard testNatIso = true
 
-end Monoidal.Test.Tier1_NatTrans
+end Tests.Reflection_NatTrans

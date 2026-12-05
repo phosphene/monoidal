@@ -3,7 +3,7 @@ import Monoidal.Morphism
 import Monoidal.Functor
 
 /-!
-# Monoidal.Test.Tier1_MorphismFunctor (Morphism & Functor Primitive Verification)
+# Tests.Reflection_MorphismFunctor (Morphism & Functor Primitive Verification)
 
 ## Verification Intent
 1. Construct explicit `Iso` on an additive monoid category and verify `refl`, `symm`, `trans`.
@@ -11,7 +11,7 @@ import Monoidal.Functor
 3. Construct a `Prefunctor` and verify `Functor` composition `F ⋙ G` and identity functor `Functor.id`.
 -/
 
-namespace Monoidal.Test.Tier1_MorphismFunctor
+namespace Tests.Reflection_MorphismFunctor
 
 open Monoidal.Primitive
 open Monoidal.Morphism
@@ -118,4 +118,4 @@ def testMonoComp : Bool :=
 
 #guard testMonoComp = true
 
-end Monoidal.Test.Tier1_MorphismFunctor
+end Tests.Reflection_MorphismFunctor

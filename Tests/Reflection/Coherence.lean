@@ -6,7 +6,7 @@ import Monoidal.Product
 import Monoidal.Coherence
 
 /-!
-# Monoidal.Test.Tier1_Coherence (Mac Lane Pentagon and Triangle Verification)
+# Tests.Reflection_Coherence (Mac Lane Pentagon and Triangle Verification)
 
 ## Verification Intent
 1. Construct the strict monoidal category on Unit with additive (Int, +) morphisms.
@@ -18,7 +18,7 @@ import Monoidal.Coherence
 7. Verify Kelly's unit equality λ_e = ρ_e holds.
 -/
 
-namespace Monoidal.Test.Tier1_Coherence
+namespace Tests.Reflection_Coherence
 
 open Monoidal.Primitive
 open Monoidal.Morphism
@@ -150,4 +150,4 @@ def testKellyUnitEquality : Bool :=
 
 #guard testKellyUnitEquality = true
 
-end Monoidal.Test.Tier1_Coherence
+end Tests.Reflection_Coherence

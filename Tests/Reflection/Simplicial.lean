@@ -7,7 +7,7 @@ import Monoidal.InternalMonoid
 import Monoidal.Simplicial
 
 /-!
-# Monoidal.Test.Tier1_Simplicial (Simplicial Category Δ Verification)
+# Tests.Reflection_Simplicial (Simplicial Category Δ Verification)
 
 ## Verification Intent
 1. Verify Category Nat instance on finite ordinals.
@@ -20,7 +20,7 @@ import Monoidal.Simplicial
 5. Verify universal monoid arrows μ = σ_0 and η = δ_0 in Δ.
 -/
 
-namespace Monoidal.Test.Tier1_Simplicial
+namespace Tests.Reflection_Simplicial
 
 open Monoidal.Primitive
 open Monoidal.Morphism
@@ -83,4 +83,4 @@ def testUniversalMonoid : Bool :=
 
 #guard testUniversalMonoid = true
 
-end Monoidal.Test.Tier1_Simplicial
+end Tests.Reflection_Simplicial

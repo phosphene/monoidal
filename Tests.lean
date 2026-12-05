@@ -4,3 +4,13 @@ import Tests.Laws.Core
 import Tests.Laws.Primitive
 import Tests.Independence
 import Tests.Diamonds
+import Tests.Reflection.Reflection
+import Tests.Reflection.Primitive
+import Tests.Reflection.MorphismFunctor
+import Tests.Reflection.NatTrans
+import Tests.Reflection.Product
+import Tests.Reflection.Coherence
+import Tests.Reflection.BinaryWords
+import Tests.Reflection.InternalMonoid
+import Tests.Reflection.Action
+import Tests.Reflection.Simplicial

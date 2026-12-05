@@ -1,11 +1,16 @@
-import Monoidal.Category
+import Monoidal.Primitive
+import Monoidal.Coherence
 import Monoidal.Preorder
 
 /-!
-# Monoidal.Test.Tier1_Reflection (Compile-Time #guard Unit Suite)
+# Tests.Reflection.Reflection (Compile-Time #guard Unit Suite for Thin Categories)
 -/
 
-namespace Monoidal.Test.Tier1
+namespace Tests.Reflection
+
+open Monoidal
+open Monoidal.Primitive
+open Monoidal.Coherence
 
 instance : Preorder Nat where
   le_refl := Nat.le_refl
@@ -21,10 +26,10 @@ instance : OrderedMonoid Nat where
   mul_assoc := Nat.add_assoc
 
 def testAssociator : Bool :=
-  let iso := MonoidalCategory.associator (Obj := Nat) 1 2 3
-  have _h : 1 + 2 + 3 ≤ 1 + (2 + 3) := iso.hom.leVal
-  decide (1 + 2 + 3 ≤ 1 + (2 + 3))
+  let iso := HasAssociator.associator (B := Nat) 1 2 3
+  have _h : 1 + (2 + 3) ≤ (1 + 2) + 3 := iso.hom.leVal
+  decide (1 + (2 + 3) ≤ (1 + 2) + 3)
 
 #guard testAssociator = true
 
-end Monoidal.Test.Tier1
+end Tests.Reflection

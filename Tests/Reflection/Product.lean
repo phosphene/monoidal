@@ -5,7 +5,7 @@ import Monoidal.NatTrans
 import Monoidal.Product
 
 /-!
-# Monoidal.Test.Tier1_Product (Product Category & Bifunctor Verification)
+# Tests.Reflection_Product (Product Category & Bifunctor Verification)
 
 ## Verification Intent
 1. Form product category Unit × Unit over additive group (Int, +).
@@ -16,7 +16,7 @@ import Monoidal.Product
 5. Verify partial evaluation functors `fixFirst` and `fixSecond`.
 -/
 
-namespace Monoidal.Test.Tier1_Product
+namespace Tests.Reflection_Product
 
 open Monoidal.Primitive
 open Monoidal.Morphism
@@ -102,4 +102,4 @@ def testFixing : Bool :=
 
 #guard testFixing = true
 
-end Monoidal.Test.Tier1_Product
+end Tests.Reflection_Product
