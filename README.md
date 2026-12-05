@@ -1,6 +1,6 @@
 # `phosphene/monoidal`
 
-> Sovereign, first-principles formalization of monoidal category theory in Lean 4. Built from primary mathematical literature (Saunders Mac Lane, G. M. Kelly, Roger Godement, Samuel Eilenberg) under strict Phosphene Discrete Form Theory (DFT) verification gates. Zero Mathlib dependency.
+> Sovereign, first-principles formalization of monoidal category theory in Lean 4. Built from primary mathematical literature (Saunders Mac Lane, G. M. Kelly, Roger Godement, Samuel Eilenberg) under strict Phosphene Discrete Form Theory (DFT) verification gates and 5-tier testing pyramid. Zero Mathlib dependency.
 
 [![Build & Verify](https://github.com/phosphene/monoidal/actions/workflows/build.yml/badge.svg)](https://github.com/phosphene/monoidal/actions)
 
@@ -13,20 +13,49 @@ Most category theory libraries in proof assistants bundle identity, composition,
 `phosphene/monoidal` enforces an **atomic decomposition of algebraic operations and categorical laws**:
 1. **Separation of Operations from Laws:**
    - Operational typeclasses (`Quiver`, `HasId`, `HasComp`) define arrows, identities (`𝟙`), and composition (`≫`) without postulating equations.
-   - Property typeclasses (`IsAssociative`, `IsLeftUnital`, `IsRightUnital`, `IsUnital`) isolate the respective axioms.
+   - Property typeclasses (`IsAssociative`, `IsLeftUnital`, `IsRightUnital`, `IsUnital`) isolate individual axioms into smallest units of reason.
    - Semicategories (`Semicategory`), magmoidal quivers (`Magmoidal`), and unital systems can be tested and verified independently prior to assuming full categories.
 2. **Mac Lane Literature Fidelity:**
    - Direction of the associator natural isomorphism follows Mac Lane's canonical convention in *Categories for the Working Mathematician* (CWM 1971, Chapter VII, §1, p. 162):
      $$\alpha_{A, B, C} : A \otimes (B \otimes C) \xrightarrow{\sim} (A \otimes B) \otimes C$$
    - Diagrams commute in diagrammatic order ($f \gg g$).
-3. **Phosphene DFT Verification Standards:**
+3. **Scala `Discipline` Law Harnesses & Zero Hardcoded Fixtures:**
+   - Algebraic law verification follows polymorphic `RuleSet` DAG hierarchies (modeled after Scala `Discipline` / Typelevel `Cats-Laws`).
+   - Morphisms and categorical structures are synthesized via `Plausible.Arbitrary` and `Plausible.Shrinkable` with differential oracles and formal separating models rather than hand-coded fixtures.
+4. **Phosphene DFT Verification Standards:**
    - **Gate 1:** Source hygiene & 7-bit ASCII standard check (zero unreferenced source leaks).
    - **Gate 2:** Tiers 1–5 compile-time build, `#guard` evaluations, and kernel proofs via `lake build`.
    - **Gate 3:** Tier 3 runtime integration test suite via `lake test`.
-   - **Gate 4:** Tier 5 axiom footprint audit (`#print axioms`), strictly enforcing **zero `sorryAx`** and **zero `Lean.ofReduceBool`**.
-4. **Lean 4 Pure Kernel:**
+   - **Gate 4:** Tier 5 axiom footprint audit (`#print axioms`), strictly enforcing **zero `sorryAx`** and **zero `Lean.ofReduceBool`** (rejecting `native_decide`).
+5. **Lean 4 Pure Kernel:**
    - Lean `4.36.0` + Lake `5.0.0` + Batteries + Aesop + Plausible.
    - Strictly **no Mathlib dependency**.
+
+---
+
+## The 5-Tier Verification Pyramid
+
+```text
+               /\
+              /  \
+             /    \   TIER 5: AXIOM AUDIT & KERNEL SOUNDNESS
+            /------\  - Gate 4: #print axioms audit (zero sorryAx, zero Lean.ofReduceBool)
+           /        \
+          /----------\  TIER 4: SYNTACTIC COHERENCE & DEFEQ DIAMONDS
+         /            \ - BinaryWords rank metric rho(w), p1 = p2
+        /              \ - rfl + maxHeartbeats diamond probes
+       /----------------\  TIER 3: DISCIPLINE RULESETS & LAKE TEST
+      /                  \ - Gate 3: lake test (@[test_driver])
+     /                    \ - Hierarchical RuleSet DAG execution
+    /----------------------\  TIER 2: PROCEDURAL PROPERTY FALSIFICATION
+   /                        \ - Arbitrary / Shrinkable generators (Plausible)
+  /                          \ - Differential oracles (Delta / Preorder)
+ /----------------------------\  TIER 1: ATOMIC PRIMITIVE KERNEL PROOFS
+/                              \ - Gate 2: lake build (Quiver -> Kelly)
+/________________________________\ - Formal separating counter-models
+```
+
+Detailed specification available in [`docs/TESTING_DFT.md`](docs/TESTING_DFT.md).
 
 ---
 
@@ -96,6 +125,14 @@ Monoidal/
 ├── Category.lean                  -- Category typeclass and legacy compatibility facades
 └── Preorder.lean                  -- Thin categories, preorders, and ordered monoids
 ```
+
+---
+
+## Documentation
+
+- **[`docs/TESTING_DFT.md`](docs/TESTING_DFT.md)** — The 5-Tier Verification Pyramid, 4 Phosphene DFT Gates, Scala `Discipline` `RuleSet` design, and `Plausible` procedural generators.
+- **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** — Detailed architectural specification, atomic decomposition rationale, Godement 2-calculus, and Mac Lane coherence.
+- **[`docs/STANDARDS.md`](docs/STANDARDS.md)** — Operational gate definitions and failure conditions.
 
 ---
 
