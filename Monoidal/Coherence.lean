@@ -6,12 +6,19 @@ import Monoidal.Coherence.Triangle
 import Monoidal.Coherence.Kelly
 import Monoidal.Coherence.Basic
 import Monoidal.Coherence.BinaryWords
+import Monoidal.Coherence.Braiding
 
 /-!
-# Monoidal.Coherence (Mac Lane Chapter VII Monoidal Category Coherence)
+# Monoidal.Coherence (Mac Lane Chapter VII and XI Coherence Foundation)
 
-## Conceptual Genealogy
-- **Saunders Mac Lane (1963)**, *Natural Associativity and Commutativity*, Rice University Studies.
-- **G. M. Kelly (1964)**, *On Mac Lane's condition for coherence of natural associativity*, Bull. AMS.
-- **Saunders Mac Lane (1971)**, *Categories for the Working Mathematician*, Chapter VII ("Monoids"), §§1–2.
+This module gathers:
+- `Monoidal.Coherence.Tensor`: Binary tensor product functor `⊗` and unit object `𝟙_M`.
+- `Monoidal.Coherence.Associator`: Associator natural isomorphism `α`.
+- `Monoidal.Coherence.Unitors`: Left `λ` and right `ρ` unitor natural isomorphisms.
+- `Monoidal.Coherence.Pentagon`: Mac Lane's pentagonal coherence axiom.
+- `Monoidal.Coherence.Triangle`: Triangular unit coherence axiom.
+- `Monoidal.Coherence.Kelly`: Kelly's theorem showing second unitor triangle is redundant.
+- `Monoidal.Coherence.Basic`: Canonical `MonoidalCategory` class unifying the mixins.
+- `Monoidal.Coherence.BinaryWords`: Free monoidal category $\mathcal{W}$ and syntactic coherence.
+- `Monoidal.Coherence.Braiding`: Braided and Symmetric Monoidal Categories, Joyal-Street hexagons (CWM XI.1).
 -/
