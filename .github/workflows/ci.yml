@@ -44,5 +44,10 @@ jobs:
         run: |
           lake build batteries aesop plausible
 
-      - name: Run Phosphene DFT Verification Gate
-        run: ./scripts/verify.sh
+      - name: Build Monoidal Library & Tests (Gate 2 Compiler Warnings as Error & Diamonds)
+        run: |
+          lake build Monoidal Tests
+
+      - name: Run Native Phosphene DFT Verification Suite (Gates 1, 3, 4)
+        run: |
+          lake test
