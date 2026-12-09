@@ -8,21 +8,8 @@ universe v₁ u₁ v₂ u₂ v₃ u₃
 # Monoidal.Product.Bifunctor (Bifunctors and Partial Evaluations)
 
 ## Conceptual Genealogy
-In Saunders Mac Lane (*CWM* 1971, Chapter II, §3, "Functors of Two Variables"),
-a **bifunctor** is defined canonically as an ordinary functor whose domain is
-a product category:
-  $$B : C \times D \⥤ E$$
-
-Mac Lane proves the fundamental characterization theorem:
-A bifunctor $B$ is completely determined by its two partial functors:
-- For each $Y \in D$, the partial functor $B(-, Y) : C \⥤ E$.
-- For each $X \in C$, the partial functor $B(X, -) : D \⥤ E$.
-
-subject to the commutativity condition that for any arrows $f : X \to X'$ and $g : Y \to Y'$:
-$$B(f, \mathbb{1}_Y) \gg B(\mathbb{1}_{X'}, g) = B(f, g) = B(\mathbb{1}_X, g) \gg B(f, \mathbb{1}_{Y'})$$
-
-This commutativity square expresses the independence of the two arguments,
-and forms the precise bridge between binary operations and categorical tensor products.
+Saunders Mac Lane (*CWM* 1971, Chapter II, §3, "Functors of Two Variables").
+A bifunctor is a functor out of a product category $B : C \times D \⥤ E$.
 -/
 
 namespace Monoidal.Product
@@ -69,37 +56,5 @@ def fixFirst {C : Type u₁} [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v₁} 
       dsimp [HasComp.comp]
       rw [IsLeftUnital.id_comp (𝟙 X)]
     rw [this, B.map_comp]
-
-/-- Mac Lane's Bifunctor decomposition theorem (CWM II.3):
-Evaluation of B(f, g) factors as B(f, 𝟙) ≫ B(𝟙, g) and as B(𝟙, g) ≫ B(f, 𝟙). -/
-theorem bifunctor_factorization {C : Type u₁} [Category.{v₁} C]
-    {D : Type u₂} [Category.{v₂} D]
-    {E : Type u₃} [Category.{v₃} E]
-    (B : Bifunctor C D E) {X X' : C} (f : X ⟶ X') {Y Y' : D} (g : Y ⟶ Y') :
-    B.map (show (X, Y) ⟶ (X', Y') from ⟨f, g⟩) =
-      B.map (show (X, Y) ⟶ (X', Y) from ⟨f, 𝟙 Y⟩) ≫
-      B.map (show (X', Y) ⟶ (X', Y') from ⟨𝟙 X', g⟩) := by
-  have h_comp : (show (X, Y) ⟶ (X', Y') from ⟨f, g⟩) =
-      (show (X, Y) ⟶ (X', Y) from ⟨f, 𝟙 Y⟩) ≫ (show (X', Y) ⟶ (X', Y') from ⟨𝟙 X', g⟩) := by
-    dsimp [HasComp.comp]
-    congr 1
-    · exact (IsRightUnital.comp_id f).symm
-    · exact (IsLeftUnital.id_comp g).symm
-  rw [h_comp, B.map_comp]
-
-theorem bifunctor_factorization_alt {C : Type u₁} [Category.{v₁} C]
-    {D : Type u₂} [Category.{v₂} D]
-    {E : Type u₃} [Category.{v₃} E]
-    (B : Bifunctor C D E) {X X' : C} (f : X ⟶ X') {Y Y' : D} (g : Y ⟶ Y') :
-    B.map (show (X, Y) ⟶ (X', Y') from ⟨f, g⟩) =
-      B.map (show (X, Y) ⟶ (X, Y') from ⟨𝟙 X, g⟩) ≫
-      B.map (show (X, Y') ⟶ (X', Y') from ⟨f, 𝟙 Y'⟩) := by
-  have h_comp : (show (X, Y) ⟶ (X', Y') from ⟨f, g⟩) =
-      (show (X, Y) ⟶ (X, Y') from ⟨𝟙 X, g⟩) ≫ (show (X, Y') ⟶ (X', Y') from ⟨f, 𝟙 Y'⟩) := by
-    dsimp [HasComp.comp]
-    congr 1
-    · exact (IsLeftUnital.id_comp f).symm
-    · exact (IsRightUnital.comp_id g).symm
-  rw [h_comp, B.map_comp]
 
 end Monoidal.Product

@@ -1,35 +1,18 @@
 import Monoidal.Primitive
-import Monoidal.Functor
 
 universe v₁ u₁ v₂ u₂
 
 /-!
-# Monoidal.Product.Basic (Product Categories and Pair Morphisms)
+# Monoidal.Product.Basic (Product Category Structure)
 
 ## Conceptual Genealogy
-In §2 of Eilenberg & Mac Lane (1945), *General Theory of Natural Equivalences*,
-the product category $C \times D$ of two categories is introduced as the categorical
-counterpart to the Cartesian product of sets:
-- **Objects:** Ordered pairs $(X, Y)$ with $X \in \text{Obj}(C)$ and $Y \in \text{Obj}(D)$.
-- **Morphisms:** Ordered pairs of arrows $(f, g) \in \text{Hom}_C(X, X') \times \text{Hom}_D(Y, Y')$.
-- **Composition:** Componentwise composition:
-  $$(f, g) \gg (f', g') := (f \gg f', \; g \gg g')$$
-- **Identities:** Pair of identities: $\mathbb{1}_{(X, Y)} := (\mathbb{1}_X, \mathbb{1}_Y)$.
-
-Saunders Mac Lane codified this in *Categories for the Working Mathematician* (1971, Chapter II, §3),
-establishing that a functor of two variables (a bifunctor) is simply an ordinary functor
-whose domain is a product category:
-  $$F : C \times D \⥤ E$$
-
-In keeping with Phosphene atomic modularity, this file constructs the product structure
-on primitives: product Quiver, product HasId, product HasComp, product IsAssociative,
-and product IsUnital.
+Saunders Mac Lane (1971, *CWM*, Chapter II, §3).
+Product category $C \times D$: objects are pairs $(X, Y)$, morphisms are pairs $(f, g)$.
 -/
 
 namespace Monoidal.Product
 
 open Monoidal.Primitive
-open Monoidal.Functor
 
 /-- The morphism type in a product category: a pair of morphisms in C and D. -/
 structure ProdHom (C : Type u₁) [Quiver.{v₁} C] (D : Type u₂) [Quiver.{v₂} D] (X X' : C × D) : Type (max v₁ v₂) where
@@ -86,23 +69,5 @@ instance (C : Type u₁) [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v₁} C] [
 
 instance (C : Type u₁) [Category.{v₁} C] (D : Type u₂) [Category.{v₂} D] :
     Category.{max v₁ v₂} (C × D) where
-
-/-- Canonical left projection functor π₁ : C × D ⥤ C. -/
-def fstFunctor (C : Type u₁) [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v₁} C]
-    (D : Type u₂) [Quiver.{v₂} D] [HasId.{v₂} D] [HasComp.{v₂} D] :
-    (C × D) ⥤ C where
-  obj X := X.1
-  map f := f.fst
-  map_id _ := rfl
-  map_comp _ _ := rfl
-
-/-- Canonical right projection functor π₂ : C × D ⥤ D. -/
-def sndFunctor (C : Type u₁) [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v₁} C]
-    (D : Type u₂) [Quiver.{v₂} D] [HasId.{v₂} D] [HasComp.{v₂} D] :
-    (C × D) ⥤ D where
-  obj X := X.2
-  map f := f.snd
-  map_id _ := rfl
-  map_comp _ _ := rfl
 
 end Monoidal.Product
