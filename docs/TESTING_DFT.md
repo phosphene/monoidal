@@ -106,8 +106,8 @@ In `phosphene/monoidal`, reifying a shadow DAG inside `Tests/` is an
 3. **Zero Hardcoded Fixtures (Total Procedural Generation):**
    No test suite may rely on hand-hardcoded concrete morphisms, fixed witness
    arrays, or brittle golden snapshot files. Every entity under test—objects,
-   dependent morphisms (`X ⟶ Y`), functors, natural transformations,
-   simplicial maps (`SimplicialHom m n`), and binary word trees (`Word`)—is
+   dependent morphisms (`X ⟶ Y`), `ZMod5` scalars, `Mat2` matrices, `BraidedObj`
+   degrees, monotone ordinal maps (`OrdMap`), and binary word trees (`Word`)—is
    procedurally synthesized and shrunk via `Plausible.Arbitrary` and
    `Plausible.Shrinkable` while preserving dependent endpoint types.
 
@@ -153,14 +153,19 @@ across four typed DFT Gates and five verification tiers:
 /________________________________\ - Formal separating counter-models
 ```
 
-### The Four Native Lake 5.0 DFT Quality Gates (`lake test`)
+### The Five Native Lake 5.0 Verification Layers (`lake build Monoidal Tests && lake test`)
 
-| Gate | Native Lean / Lake Mechanism | Verification Scope | Hard Failure Condition |
+| Layer | Native Lean / Lake Mechanism | Verification Scope | Hard Failure Condition |
 | :--- | :--- | :--- | :--- |
-| **Gate 1** | `Tests/Audit/Hygiene.lean` (`String.fromUTF8?`) | All `.lean` source & test files | Malformed UTF-8 bytes, stray control chars, or unreferenced source files. |
-| **Gate 2** | `lake build` (`-DwarningAsError=true`) | Tiers 1, 2, 4 (`Monoidal` + `Tests`) | Any elaboration error, compiler warning, heartbeat overflow, or `#guard` failure. |
-| **Gate 3** | `lake test` (`@[test_driver]` `test-runner`) | Tier 3 Atomic `Laws` suites | Non-zero exit code, panic, or property falsification in `test-runner`. |
-| **Gate 4** | `Tests/Audit/Axioms.lean` (`CollectAxioms`) | Full compiled `Monoidal` `.olean` env | Any occurrence of `sorryAx` or `Lean.ofReduceBool` (`native_decide`). |
+| **Layer 1a** | `Tests/Audit/Hygiene.lean` (`String.fromUTF8?`) | All `.lean` files (`Monoidal` + `Tests`) | Malformed UTF-8 bytes, stray control chars, or any `Monoidal/` file exceeding `90` lines. |
+| **Layer 1b** | `Tests/Audit/ModuleGraph.lean` | Compiled `.olean` import graph | Any Tier I `Ground` category import, tier DAG inversion, or external dep in `Monoidal`. |
+| **Layer 1c** | `Tests/Audit/Syntax.lean` | Compiled parser/macro/elab tables | Any unscoped global syntax, notation, macro, term-elab, or tactic-elab rule in `Monoidal`. |
+| **Layer 1d** | `Tests/Audit/Axioms.lean` (`collectAxioms` + `isNoncomputable`) | Full compiled `Monoidal` `.olean` env | Any `sorryAx`, `Lean.ofReduceBool` (`native_decide`), or `noncomputable` declaration. |
+| **Layer 1e** | `Tests/Audit/Lint.lean` (`#lint-`) | All `Monoidal` declarations | Any failure across 7 Batteries linters under `-DwarningAsError=true`. |
+| **Layer 2** | `Tests/Compute/*Compute.lean` | Concrete algebra, coherence, Δ, Fubini | Any runtime oracle mismatch across `Ground`, `TypeCart`, `BraidedZMod`, `Simplex`, `Mat2Op`, `NatTransEnd`, or `Fubini`. |
+| **Layer 3a** | `Tests/Laws/*`, `Tests/Properties/MonoidalProps.lean` | Atomic `Laws` + `Plausible` properties | Any `Plausible` counterexample or `gaveUp` across `Mat2Obj`, `ZMod5`, `Mat2`, `Word`, `BraidedObj`, `OrdMap3`. |
+| **Layer 3b** | `Tests/Properties/Falsification.lean` | 5 false strengthenings (`assertFalsified`) | Failure to actively refute a false algebraic claim with a counterexample. |
+| **Layer 4** | `Tests/{Tactics,Models,Diamonds,API}/*` | Micro-tactics, models, diamonds, API | `#guard_msgs` mismatch, kernel `Expr` audit failure, heartbeat overflow (`> 20k`), or API drift. |
 
 **Strict Kernel Soundness Rule (Zero `native_decide`):**
 `native_decide` delegates proof obligations to the unverified C++ runtime and
@@ -246,73 +251,70 @@ values `X Y : Obj`. When `Plausible` tests or shrinks a composable chain
 
 ```text
 Monoidal/
-├── Primitive/      [Tier 1 & 3] Quiver, HasId, HasComp, IsAssociative, IsUnital
-├── Morphism/       [Tier 1 & 3] Iso, Mono, Epi (cancellation without full Cat)
-├── Functor/        [Tier 1 & 3] PrefunctorObj → Prefunctor → Semifunctor → Functor
-├── NatTrans/       [Tier 1 & 3] Components → Naturality → Vertical/Horizontal → Godement
-├── Product/        [Tier 1 & 4] C × D, Bifunctor B × C ⥤ D, rfl diamond probes
-├── Coherence/      [Tier 1, 3, 4] Tensor, Associator, Unitors, Pentagon, Triangle, Kelly
-│   └── BinaryWords/ [Tier 2 & 4] Inductive Word, rank metric ρ(w), FreeCategory W
-├── InternalMonoid/ [Tier 1 & 3] MonoidIn B ⟨M, μ, η⟩, MonoidHom, Mon_B, forgetful U
-├── Action/         [Tier 1 & 3] LeftAction M, RightAction M, cLact, regular reps
-├── Simplicial/     [Tier 2 & 3] Δ (Nat, δ_i, σ_j), cosimplicial eqs, + bifunctor
-├── Category.lean   [Tier 1 & 4] Compatibility facades & defeq verification
-└── Preorder.lean   [Tier 2 & 3] Thin categories & ordered monoids (concrete oracles)
+├── Ground/         [Tier I] Autonomous ground (0 category imports): Order, Word, Ordinal, Algebra
+├── Primitive/      [Tier II] Quiver, HasId, HasComp, IsAssociative, IsUnital, Semicategory
+├── Morphism/       [Tier II] Iso, IsoCancel, Mono, Epi
+├── Functor/        [Tier II] PrefunctorObj → Prefunctor → Semifunctor → Functor
+├── NatTrans/       [Tier II] Components → Naturality → Vertical/Horizontal → Godement
+├── Product/        [Tier II] C × D, Bifunctor B × C ⥤ D, Mac Lane factorization
+├── Opposite/       [Tier II] Cᵒᵖ, involutive opHom / unopHom
+├── Coherence/      [Tier III] Tensor, Associator, Unitors, Pentagon, Triangle, Kelly, Braiding, Symmetric
+│   └── BinaryWords/ [Tier III] WordPath, appendIso, mac_lane_coherence, toLeftNormal, coherenceIso
+├── InternalMonoid/ [Tier IV] MonoidIn B ⟨M, μ, η⟩, MonoidHom, Mon_B, forgetful functor
+├── Action/         [Tier IV] LeftAction M, RightAction M, cLact, regular reps
+├── Limit/          [Tier IV] Filtered, Dinatural, Wedge, End, Coend, ParamEnd, Fubini
+├── Return/         [Tier V] Thin, PreorderCat, Simplex, UniversalMonoid, MonoidCat, WordCat, NatTransEnd
+├── Model/          [Tier VI] TypeCart (TypeObj), BraidedZMod (BraidedObj), Mat2 (Mat2Obj)
+├── Meta/           [Meta] Compact SimpleScopedEnvExtension registry & `deriving HomExt`
+└── Tactics/        [Meta] Scoped micro-tactics: cat_assoc, iso_cancel_left/right, tensor_norm, ord_map_ext
 
 Tests/
 ├── Audit/
-│   ├── Hygiene.lean    [Gate 1] Typed UTF-8 integrity & module-root graph auditor
-│   └── Axioms.lean     [Gate 4] Lean.importModules + CollectAxioms kernel audit
+│   ├── Hygiene.lean      [Layer 1a] UTF-8, control chars, ≤ 90-line cap on Monoidal/
+│   ├── ModuleGraph.lean  [Layer 1b] Tier I Ground isolation, DAG & dependency purity
+│   ├── Syntax.lean       [Layer 1c] Zero unscoped global parser/macro/elab rules
+│   ├── Axioms.lean       [Layer 1d] collectAxioms + isNoncomputable kernel audit
+│   └── Lint.lean         [Layer 1e] 7 Batteries #lint- checks at compile time
+├── Compute/
+│   ├── GroundCompute.lean      [Layer 2] ZMod5, Mat2, Word, 40 cosimplicial checks
+│   ├── CoherenceCompute.lean   [Layer 2] TypeCart pentagon/Kelly/coherenceIso & 125 Yang-Baxter checks
+│   ├── SimplicialCompute.lean  [Layer 2] 27 Simplex checks, universalMonoid, MonoidCat round-trip
+│   └── LimitCompute.lean       [Layer 2] Mat2Op reversal, NatTransEnd bijection, Fubini swap
 ├── Laws/
-│   ├── Core.lean       [Tier 3] EqProp, PropertyTest, flat Laws record, lawsCheck
-│   ├── Primitive.lean  [Tier 3] associativeLaws, leftUnitalLaws, rightUnitalLaws
-│   ├── NatTrans.lean   [Tier 3] naturalityLaws, godementInterchangeLaws
-│   └── Coherence.lean  [Tier 3] pentagonLaws, triangleLaws, internalMonoidLaws
-├── Independence.lean   [Tier 1] Formal separating counter-models (mixin orthogonality)
-├── Diamonds.lean       [Tier 4] Compile-time rfl + maxHeartbeats diamond probes
-└── Main.lean           [Gate 3] @[test_driver] `test-runner` entry point
+│   ├── Core.lean         [Layer 3a] EqProp, PropertyTest, flat Laws record, lawsCheck
+│   └── Primitive.lean    [Layer 3a] associativeLaws, leftUnitalLaws, rightUnitalLaws
+├── Properties/
+│   ├── Harness.lean        [Layer 3a/b] assertPlausible & assertFalsified runners
+│   ├── Generators.lean     [Layer 3a/b] Arbitrary / Shrinkable for ZMod5, Mat2, Mat2Obj, BraidedObj, Word, OrdMap3
+│   ├── MonoidalProps.lean  [Layer 3a] Atomic Laws on Mat2Obj + 9 randomized Plausible suites
+│   └── Falsification.lean  [Layer 3b] 5 active Plausible counterexample falsifications
+├── Tactics/
+│   └── MicroTactics.lean [Layer 4] Positive tactic & deriving HomExt tests, #guard_msgs, kernel Expr audit
+├── Models/
+│   └── Independence.lean [Layer 4] 7 formal separating counter-models on isolated wrappers
+├── API/
+│   └── MonoidalAPI.lean  [Layer 4] Compile-time Tier I–VI public API surface checks
+├── Diamonds.lean         [Layer 4] 7 real rfl diamond probes under maxHeartbeats 20000
+└── Main.lean             [Driver] @[test_driver] `test-runner` executing all 5 layers natively
 ```
 
 ### Self-Sufficient Domain Models & Procedural Oracles
 
-1. **The Simplicial Category `Δ` (`Monoidal.Simplicial`):**
-   - **Objects:** `abbrev SimplicialObj := Nat` representing finite ordinals
-     `n = {0, ..., n-1}` (type-aliased to prevent `Nat` typeclass collisions).
-   - **Arrows:** Weakly monotone maps `SimplicialHom m n` generated by coface
-     maps `δ_i^n : n ⟶ n+1` (omitting `i`) and codegeneracy maps
-     `σ_j^n : n+1 ⟶ n` (doubling `j`).
-   - **Procedural Generator:** `Arbitrary (SimplicialHom m n)` synthesizes
-     valid weakly monotone sequences of length `m + 1` bounded by `n`, with
-     explicit boundary weighting for `i = 0` and `i = n` to stress-test
-     cosimplicial identities (`δ_i ≫ δ_j = δ_{j-1} ≫ δ_i` for `i < j`, and
-     `δ_i ≫ σ_i = 𝟙 = δ_{i+1} ≫ σ_i`).
-   - **Strict Monoidal & Universal Monoid Oracle:** Ordinal addition
-     `+ : Δ × Δ ⥤ Δ` makes `Δ` a strict monoidal category, and
-     `1 ∈ Δ` (`μ = σ_0 : 2 ⟶ 1`, `η = δ_0 : 0 ⟶ 1`) serves as a universal
-     internal monoid oracle for `InternalMonoid` and `LeftAction` (`M-LAct`)
-     law suites.
+1. **Autonomous Ordinal Ground & Simplicial Category `Δ` (`Monoidal.Ground.Ordinal`, `Monoidal.Return.SimplexCat`):**
+   - **Ground (`OrdMap m n`):** Zero category imports, computable `DecidableEq`/`BEq`, coface (`delta`) and codegeneracy (`sigma`) operators, **all 5 cosimplicial identities** (`delta_comp_delta`, `sigma_comp_sigma`, `delta_sigma_lt`, `delta_sigma_same`, `delta_sigma_succ`, `delta_sigma_gt`), and ordinal addition `addMap`.
+   - **Return (`Simplex` & `universalMonoid`):** Collision-free wrapper `Simplex` (zero global `Quiver Nat`) equipped with a full `MonoidalCategory Simplex` instance and the genuine `universalMonoid : MonoidIn Simplex` (`μ = σ_0`, `η = δ_0`).
+   - **Procedural Generator:** `Arbitrary OrdMap3` synthesizes valid weakly monotone maps in `OrdMap 3 3`, while `Falsification.lean` actively refutes monotonicity of arbitrary `Fin 3` triples.
 
-2. **2-Calculus & Godement Interchange (`Monoidal.NatTrans`):**
-   - Vertical composition (`τ₁ ⊟ τ₂`) and horizontal composition (`τ ◫ σ`)
-     are tested across procedurally generated natural transformations via
-     `naturalityLaws` and `godementInterchangeLaws` using type-indexed
-     `EqProp (F ⟹ G)` observational equality.
+2. **Non-Commutative Matrices & Opposite Reversal (`Monoidal.Model.Mat2`):**
+   - `Mat2Obj` carries associative, unital, non-commutative `2×2` matrices over `ZMod5`.
+   - Exercises atomic `Laws` (`associativeLaws`, `leftUnitalLaws`, `rightUnitalLaws`) at runtime, witnesses `op_reverses_comp`, and is actively falsified against commutativity.
 
-3. **Binary Words Syntactic Coherence Engine (`Monoidal.Coherence.BinaryWords`):**
-   - **Syntax & Rank:** Inductive `Word` (`e₀`, `-`, `v ⊗ w`) with Mac Lane
-     rank metric `ρ(e₀) = 0`, `ρ(-) = 0`,
-     `ρ(v ⊗ w) = ρ(v) + ρ(w) + length(w) - 1`.
-   - **Differential Semantic Oracle:** Generated `Word` trees (balanced,
-     left-skewed, right-skewed, unit-padded) and parallel formal paths
-     `p₁, p₂ : v ⟶ w` in the thin groupoid `W` (`WordHom.subsingleton`)
-     are evaluated via `Evaluation.lean` into `Simplicial` (`Δ, +`) and
-     `Preorder` monoids to verify syntactic-to-semantic coherence agreement.
+3. **Non-Strict Cartesian & Non-Symmetric Braided Models (`Monoidal.Model.TypeCart`, `BraidedZMod`):**
+   - `TypeObj` (bundled with `CoeSort`) provides a non-strict Cartesian `SymmetricMonoidalCategory` where `α`, `λ`, `ρ`, `γ` are genuinely non-identity, serving as the semantic target for `evalPath`, `coherenceIso`, and Kelly's theorems.
+   - `BraidedObj` carries `ℤ/5ℤ` braiding phases `2^{ab} mod 5`, satisfying both hexagons and `yang_baxter` while refuting symmetry (`braiding_not_symmetric` in kernel + active Plausible falsification).
 
-4. **Preorders & Thin Categories (`Monoidal.Preorder`):**
-   - Dynamically generated reflexive-transitive relations over bounded carriers
-     provide thin-category instances where hom-sets are subsingletons,
-     exercising `Category`, `Functor`, and ordered-monoid `Laws` packets
-     without hardcoded poset fixtures.
+4. **Preorders & Thin Categories (`Monoidal.Ground.Order`, `Monoidal.Return.ThinCat`):**
+   - Tier I keeps `Preorder` and `OrderedMonoid` unbundled; Tier V wraps them into collision-free `Thin P` (`Category` & `MonoidalCategory`) and `CoeSort`-bundled `PreorderCat`.
 
 ================================================================================
 
@@ -365,11 +367,10 @@ Tests/
   (`IsLeftUnital` vs. `IsRightUnital`, `HasComp` vs. `IsAssociative`) are
   genuinely independent without proof.
 * **[PATTERN] Formal Separating Counter-Models in Kernel Logic:**
-  Prove explicit negative theorems on minimal algebraic structures inside
-  `Tests/Independence.lean` (e.g., a `HasComp` magma proving
-  `¬ IsAssociative`, or a `HasId + HasComp` structure proving
-  `IsLeftUnital` alongside `¬ IsRightUnital`). This formally certifies
-  both non-vacuity and strict axiom minimality.
+  Prove explicit negative theorems on minimal isolated wrapper structures inside
+  `Tests/Models/Independence.lean` (7 counter-models covering associativity,
+  left/right unitality, Pentagon, Triangle, symmetry, and filteredness). This
+  formally certifies both non-vacuity and strict axiom minimality.
 
 ### 5. Definitional Equality (`rfl`) Diamonds vs. Propositional-Only Synthesis
 
@@ -532,51 +533,11 @@ def rightUnitalLaws (C : Type u) [Quiver C] [HasId C] [HasComp C]
 end Phosphene.Testing.Laws
 ```
 
-### Reference 5: Gate 3 & Gate 4 Unified `test-runner` (`Tests/Main.lean`)
+### Reference 5: Unified 5-Layer `test-runner` (`Tests/Main.lean`)
 
-```lean
-import Lean
-import Plausible
-import Monoidal
-import Tests.Audit.Hygiene
-import Tests.Laws.Core
-import Tests.Laws.Primitive
-
-open Lean Phosphene.Audit Phosphene.Testing Phosphene.Testing.Laws
-
-def allowedAxioms : List Name :=
-  [``propext, ``Classical.choice, ``Quot.sound]
-
-/-- Gate 4: Loads the compiled `Monoidal` `.olean` environment directly and
-    verifies that every exported declaration uses only foundational axioms. -/
-def auditMonoidalAxioms : IO Unit := do
-  initSearchPath (← findSysroot)
-  let env ← importModules #[{ module := `Monoidal }] {}
-  for (declName, _) in env.constants.map₁.toList do
-    if (`Monoidal).isPrefixOf declName then
-      let (_, st) := (CollectAxioms.collect declName).run env {}
-      for ax in st.axioms do
-        if !allowedAxioms.contains ax then
-          throw <| IO.userError
-            s!"[GATE 4 FAIL] Forbidden axiom `{ax}` detected in `{declName}`"
-
-def loadConfig : IO Plausible.Configuration := do
-  let seedOpt ← IO.getEnv "LEAN_TEST_SEED"
-  let seed := seedOpt.bind String.toNat?
-  return { numInst := 100, maxSize := 50, randomSeed := seed }
-
-def main : IO UInt32 := do
-  try
-    -- Gate 1: Valid UTF-8 & stray control-byte audit across source & test trees
-    auditSourceTree "Monoidal"
-    auditSourceTree "Tests"
-    -- Gate 4: Compiled environment axiom footprint audit
-    auditMonoidalAxioms
-    -- Gate 3: Atomic Laws execution via Plausible
-    let _cfg ← loadConfig
-    IO.println "[PASS] All Phosphene DFT Gates verified natively."
-    return 0
-  catch e =>
-    IO.eprintln e.toString
-    return 1
-```
+See [`Tests/Main.lean`](../Tests/Main.lean) for the live implementation that executes:
+1. **Layer 1:** `auditSourceTree "Monoidal" (maxLines := some 90)`, `auditSourceTree "Tests"`, `auditModuleGraph`, `auditScopedSyntax`, `auditMonoidalAxioms (enforceComputable := true)`, and compile-time `Tests.Audit.Lint` (`#lint-`).
+2. **Layer 2:** `runGroundComputeOracles`, `runCoherenceComputeOracles`, `runSimplicialComputeOracles`, `runLimitComputeOracles`.
+3. **Layer 3a:** `runPlausiblePropertySuites cfg` (executing `associativeLaws`, `leftUnitalLaws`, `rightUnitalLaws` on `Mat2Obj` + 9 randomized `Plausible` suites).
+4. **Layer 3b:** `runFalsificationSuites` (actively refuting 5 false strengthenings via `assertFalsified`).
+5. **Layer 4:** `verifyMicroTacticsKernelExpr` + compile-time `Independence`, `Diamonds`, and `MonoidalAPI`.
