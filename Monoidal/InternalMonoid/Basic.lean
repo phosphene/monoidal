@@ -74,8 +74,8 @@ structure MonoidIn (B : Type u) [Category.{v} B] [HasTensor.{v} B]
   mul : (carrier ⊗ carrier) ⟶ carrier
   unit : 𝟙_M ⟶ carrier
   assoc : (HasAssociator.associator carrier carrier carrier).hom ≫
-          (mul ⊗_hom 𝟙 carrier) ≫ mul =
-          (𝟙 carrier ⊗_hom mul) ≫ mul
+    (mul ⊗_hom 𝟙 carrier) ≫ mul =
+    (𝟙 carrier ⊗_hom mul) ≫ mul
   left_unit : (unit ⊗_hom 𝟙 carrier) ≫ mul = (HasUnitors.leftUnitor carrier).hom
   right_unit : (𝟙 carrier ⊗_hom unit) ≫ mul = (HasUnitors.rightUnitor carrier).hom
 
