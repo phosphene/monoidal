@@ -1,8 +1,5 @@
 import Monoidal.Primitive
 import Monoidal.Morphism
-import Monoidal.Functor
-import Monoidal.Product
-import Monoidal.Opposite
 import Monoidal.Limit.Wedge
 
 universe v₁ u₁ v₂ u₂
@@ -12,25 +9,12 @@ universe v₁ u₁ v₂ u₂
 
 ## Conceptual Genealogy
 Saunders Mac Lane (1971), *Categories for the Working Mathematician*, Chapter IX.6 ("Coends", pp. 226–228).
-
-## Definition & Theorem
-The definition of the **Coend** of a functor `S : Cᵒᵖ × C ⥤ X` is dual to that of an end.
-A coend is a pair `⟨d, ζ⟩` consisting of an object `d : X` and a starting cowedge
-`ζ : StartingCowedge S d`, universal among starting cowedges from `S` to a constant.
-
-That is, for any cowedge `ζ' : StartingCowedge S d'`, there exists a unique arrow
-`h : d ⟶ d'` such that `ζ.app c ≫ h = ζ'.app c` for all `c : C`.
-
-We write:
-`d = ∫^c S(c, c)`
 -/
 
 namespace Monoidal.Limit
 
 open Monoidal.Primitive
 open Monoidal.Morphism
-open Monoidal.Product
-open Monoidal.Opposite
 
 /-- Universal property of a Coend (Mac Lane IX.6, p. 226). -/
 structure IsCoend

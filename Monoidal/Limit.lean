@@ -1,20 +1,29 @@
 import Monoidal.Limit.Filtered
 import Monoidal.Limit.Dinatural
 import Monoidal.Limit.Wedge
+import Monoidal.Limit.CowedgeHom
 import Monoidal.Limit.End
 import Monoidal.Limit.Coend
-import Monoidal.Limit.NaturalTransformationEnd
+import Monoidal.Limit.DoubleEndingWedge
 import Monoidal.Limit.Fubini
+import Monoidal.Limit.NaturalTransformationEnd
 
 /-!
-# Monoidal.Limit (Mac Lane Chapter IX Special Limits)
+# Monoidal.Limit (Mac Lane Chapter IX Special Limits, Ends, and Coends)
 
-This module gathers the complete formalizations of Saunders Mac Lane (1971 CWM Chapter IX):
-- `Monoidal.Limit.Filtered`: Filtered categories, upper bounds, and coequalizing arrows (IX.1–2).
-- `Monoidal.Limit.Dinatural`: Dinatural transformations `S ⇛ T` and the commutativity hexagon (IX.4).
-- `Monoidal.Limit.Wedge`: Ending wedges and starting cowedges (IX.5–6).
-- `Monoidal.Limit.End`: Ends `∫_c S(c, c)` as universal ending wedges, uniqueness up to unique isomorphism (IX.5).
-- `Monoidal.Limit.Coend`: Coends `∫^c S(c, c)` as universal starting cowedges, uniqueness up to unique isomorphism (IX.6).
-- `Monoidal.Limit.NaturalTransformationEnd`: Functorial action of ends on natural transformations (IX.7).
-- `Monoidal.Limit.Fubini`: Double ends and the categorical Fubini isomorphism (IX.8).
+## Conceptual Genealogy
+- **Saunders Mac Lane (1971)**, *Categories for the Working Mathematician*, Chapter IX ("Special Limits"):
+  Filtered categories, filtered limits, dinatural transformations, universal wedges, ends, coends,
+  and iterated ends (Fubini isomorphism).
+
+## Module Layout
+- `Filtered`: Filtered categories and directed systems.
+- `Dinatural`: Dinatural transformations (Mac Lane IX.4).
+- `Wedge`: Universal ending wedges and starting cowedges (Mac Lane IX.4).
+- `CowedgeHom`: Morphisms of starting cowedges.
+- `End`: Ends as universal wedges and uniqueness up to unique isomorphism (Mac Lane IX.5).
+- `Coend`: Coends as universal starting cowedges (Mac Lane IX.6).
+- `DoubleEndingWedge`: Double ending wedges for functors of two pairs of variables.
+- `Fubini`: Double ends and the categorical Fubini isomorphism (Mac Lane IX.8).
+- `NaturalTransformationEnd`: The end of Hom(F-, G-) as natural transformations NatTrans(F, G) (Mac Lane IX.5).
 -/
