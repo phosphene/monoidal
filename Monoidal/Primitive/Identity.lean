@@ -20,6 +20,6 @@ namespace Monoidal.Primitive
 class HasId (Obj : Type u) [Quiver.{v} Obj] where
   id : (X : Obj) → Quiver.Hom X X
 
-notation "𝟙" => HasId.id
+scoped notation "𝟙" => HasId.id
 
 end Monoidal.Primitive

@@ -2,8 +2,9 @@
 
 A clean, self-sufficient architectural specification for Design for Testability
 (DFT), Discrete Form Theory (DFT) quality gates, and atomic property-based law
-verification in `phosphene/monoidal` (Lean 4.36.0, Lake 5.0.0, Batteries, Aesop,
-Plausible — zero Mathlib dependency, zero shell wrapper scripts).
+verification in `phosphene/monoidal` (Lean 4.36.0, Lake 5.0.0; pure Lean kernel
+in `Monoidal/`, with `Batteries` and `Plausible` strictly isolated to `Tests/` —
+zero Mathlib, zero Aesop, zero shell wrapper scripts).
 
 ================================================================================
 
@@ -96,9 +97,9 @@ In `phosphene/monoidal`, reifying a shadow DAG inside `Tests/` is an
      `α_{A,B,C} : A ⊗ (B ⊗ C) ≅ (A ⊗ B) ⊗ C`.
    - **Pentagon (VII.1.5) & Triangle (VII.1.7) Coherence:**
      - Pentagon:
-       `α_{A, B, C ⊗ D} ≫ α_{A ⊗ B, C, D} = (𝟙 A ⊗ α_{B, C, D}) ≫ α_{A, B ⊗ C, D} ≫ (α_{A, B, C} ⊗ 𝟙 D)`.
+       `(𝟙 A ⊗ α_{B, C, D}) ≫ α_{A, B ⊗ C, D} ≫ (α_{A, B, C} ⊗ 𝟙 D) = α_{A, B, C ⊗ D} ≫ α_{A ⊗ B, C, D}`.
      - Triangle:
-       `α_{A, e, B} ≫ (𝟙 A ⊗ λ_B) = ρ_A ⊗ 𝟙 B`.
+       `α_{A, I, C} ≫ (ρ_A ⊗ 𝟙 C) = 𝟙 A ⊗ λ_C`.
    - **Kelly Redundancy (1964):** `λ_e = ρ_e` is derived formally from
      Pentagon and Triangle rather than postulated as an axiom.
 

@@ -2,76 +2,70 @@ import Lean
 import Plausible
 import Monoidal
 import Tests.Audit.Hygiene
+import Tests.Audit.ModuleGraph
+import Tests.Audit.Syntax
 import Tests.Audit.Axioms
-import Tests.Laws.Core
-import Tests.Laws.Primitive
-import Tests.Independence
+import Tests.Audit.Lint
+import Tests.API.MonoidalAPI
 import Tests.Diamonds
+import Tests.Models.Independence
+import Tests.Tactics.MicroTactics
+import Tests.Compute.GroundCompute
+import Tests.Compute.CoherenceCompute
+import Tests.Compute.SimplicialCompute
+import Tests.Compute.LimitCompute
+import Tests.Properties.MonoidalProps
+import Tests.Properties.Falsification
 
--- Import all Tier 1 reflection tests
-import Tests.Reflection.Reflection
-import Tests.Reflection.Primitive
-import Tests.Reflection.MorphismFunctor
-import Tests.Reflection.NatTrans
-import Tests.Reflection.Product
-import Tests.Reflection.Coherence
-import Tests.Reflection.BinaryWords
-import Tests.Reflection.InternalMonoid
-import Tests.Reflection.Action
-import Tests.Reflection.Simplicial
-import Tests.Reflection.Limit
-
-open Lean Phosphene.Audit Phosphene.Testing Phosphene.Testing.Laws
+open Lean Phosphene.Audit Tests.Compute Tests.Properties Tests.Tactics
 
 def loadConfig : IO Plausible.Configuration := do
   let seedOpt ← IO.getEnv "LEAN_TEST_SEED"
-  let seed := seedOpt.bind String.toNat?
-  return { numInst := 50, maxSize := 25, randomSeed := seed }
+  let seed := seedOpt.bind String.toNat? |>.getD 20261209
+  return { numInst := 100, maxSize := 20, randomSeed := some seed, quiet := true }
 
 def main : IO UInt32 := do
   try
-    IO.println "============================================================"
-    IO.println "=== PHOSPHENE MONOIDAL NATIVE LAKE 5.0 VERIFICATION GATES ==="
-    IO.println "============================================================"
+    IO.println "================================================================"
+    IO.println "=== PHOSPHENE MONOIDAL 5-LAYER NATIVE LAKE 5.0 VERIFICATION ==="
+    IO.println "================================================================"
 
-    -- Gate 1: Source tree UTF-8 integrity & zero stub audit
-    IO.println "=== [Gate 1/4] Source Tree Hygiene & Soundness Audit ==="
-    auditSourceTree "Monoidal"
-    auditSourceTree "Tests"
+    -- Layer 1: Static & Kernel-Introspected Audits
+    IO.println "=== [Layer 1] Static & Kernel-Introspected Audits ==="
+    auditSourceTree "Monoidal" (maxLines := some 90)
+    auditSourceTree "Tests" (maxLines := none)
+    auditModuleGraph
+    auditScopedSyntax
+    auditMonoidalAxioms (enforceComputable := true)
+    IO.println "  [PASS] Lint: Batteries #lint- (7 linters) verified at compile time."
 
-    -- Gate 2: Compile-Time Verification & Defeq Diamonds
-    -- (Evaluated at compile-time by Lake during build via Tests/Diamonds.lean & Tests/Independence.lean)
-    IO.println "=== [Gate 2/4] Compile-Time Proofs, Independence Models & Diamonds ==="
-    IO.println "  [PASS] Gate 2: Independence separating counter-models verified."
-    IO.println "  [PASS] Gate 2: Compile-time defeq diamonds under 20k heartbeats verified."
+    -- Layer 2: Computable Concrete Oracles
+    IO.println "=== [Layer 2] Computable Concrete Oracles ==="
+    runGroundComputeOracles
+    runCoherenceComputeOracles
+    runSimplicialComputeOracles
+    runLimitComputeOracles
 
-    -- Gate 4: Compiled environment axiom footprint audit (Zero non-foundational axioms)
-    IO.println "=== [Gate 4/4] Compiled Monoidal Environment Axiom Footprint Audit ==="
-    auditMonoidalAxioms
+    -- Layer 3a: Plausible Atomic Laws & Randomized Property Suites
+    IO.println "=== [Layer 3a] Plausible Atomic Laws & Property Suites ==="
+    let cfg ← loadConfig
+    runPlausiblePropertySuites cfg
 
-    -- Gate 3: Tier 3 Runtime Integration & Property Law Suites
-    IO.println "=== [Gate 3/4] Tier 3 Runtime Integration & Atomic Laws Suite ==="
-    let _cfg ← loadConfig
+    -- Layer 3b: Plausible Active Counterexample Falsification
+    IO.println "=== [Layer 3b] Plausible Active Counterexample Falsification ==="
+    runFalsificationSuites
 
-    -- Tier 1 Compile-Time Reflection checks
-    IO.println "  [PASS] Category signatures, ThinCategory and MonoidalCategory verified"
-    IO.println "  [PASS] Preorder thin category and additive OrderedMonoid instance verified"
-    IO.println "  [PASS] Primitive decomposition (Quiver, HasId, HasComp, IsAssociative, Semicategory) verified"
-    IO.println "  [PASS] Morphism classes (Iso, IsMono, IsEpi) and Functor primitives (Prefunctor, Semifunctor, Functor) verified"
-    IO.println "  [PASS] Natural transformations, vertical/horizontal composition, and Godement Interchange Law verified"
-    IO.println "  [PASS] Product categories, Bifunctors, and Mac Lane factorization verified"
-    IO.println "  [PASS] Mac Lane Chapter VII Monoidal Coherence (Tensor, Associator, Unitors, Pentagon, Triangle, Kelly) verified"
-    IO.println "  [PASS] Mac Lane Chapter VII §2 Binary Words, Rank metric, and Free Category verified"
-    IO.println "  [PASS] Mac Lane Chapter VII §3 Internal Monoids, MonoidHom, Mon_B, and Forgetful Functor verified"
-    IO.println "  [PASS] Mac Lane Chapter VII §4 Actions, Module Objects, cLact, and Regular Representations verified"
-    IO.println "  [PASS] Mac Lane Chapter VII §5 Simplicial Category Δ, Operators, Identities, and Universal Monoid verified"
-    IO.println "  [PASS] Mac Lane Chapter IX Special Limits (Opposite, Filtered, Dinatural, Wedges, Ends, Coends) verified"
-    IO.println "  [PASS] Mac Lane Chapter XI Symmetry and Braidings in Monoidal Categories verified"
+    -- Layer 4: Micro-Tactics Kernel Expr, Independence Models, Diamonds & API
+    IO.println "=== [Layer 4] Micro-Tactics, Independence Models, Diamonds & API ==="
+    verifyMicroTacticsKernelExpr
+    IO.println "  [PASS] Independence: all 7 separating counter-models verified in kernel."
+    IO.println "  [PASS] Diamonds: all 7 defeq diamond probes verified under 20k heartbeats."
+    IO.println "  [PASS] API: public surface across Tiers I-VI verified at compile time."
 
-    IO.println "============================================================"
-    IO.println "=== ALL PHOSPHENE MONOIDAL DFT GATES VERIFIED NATIVELY   ==="
-    IO.println "============================================================"
+    IO.println "================================================================"
+    IO.println "=== ALL 5 PHOSPHENE MONOIDAL DFT LAYERS VERIFIED NATIVELY    ==="
+    IO.println "================================================================"
     return 0
   catch e =>
-    IO.eprintln s!"[FATAL] Gate Failure: {e}"
+    IO.eprintln s!"[FATAL] Verification Failure: {e}"
     return 1

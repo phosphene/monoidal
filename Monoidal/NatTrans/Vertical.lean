@@ -47,7 +47,7 @@ def vcomp {C : Type u₁} [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v₁} C]
     rw [β.naturality f]
     rw [← IsAssociative.assoc (α.app X) (β.app X) (H.map f)]
 
-infixr:80 " ⊟ " => vcomp
+scoped infixr:80 " ⊟ " => vcomp
 
 /-- Associativity of vertical composition. -/
 theorem vcomp_assoc {C : Type u₁} [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v₁} C]

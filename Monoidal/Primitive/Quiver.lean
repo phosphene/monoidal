@@ -18,6 +18,6 @@ namespace Monoidal.Primitive
 class Quiver (Obj : Type u) : Type (max u (v + 1)) where
   Hom : Obj → Obj → Type v
 
-infixr:10 " ⟶ " => Quiver.Hom
+scoped infixr:10 " ⟶ " => Quiver.Hom
 
 end Monoidal.Primitive

@@ -15,9 +15,10 @@ Chapter IX.5 ("Ends", pp. 222–226), and Chapter IX.6 ("Coends", pp. 226–228)
 
 namespace Monoidal.Limit
 
+open Monoidal
 open Monoidal.Primitive
+open Monoidal.Functor
 open Monoidal.Product
-open Monoidal.Opposite
 
 /-- In `Cᵒᵖ × C`, arrow `(1_b, f) : (op b, b) ⟶ (op b, c)`. -/
 def endingRightLeg {C : Type u₁} [Category.{v₁} C] (b : C) {c : C} (f : b ⟶ c) :

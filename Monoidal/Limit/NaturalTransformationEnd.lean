@@ -25,7 +25,6 @@ open Monoidal.Morphism
 open Monoidal.Functor
 open Monoidal.NatTrans
 open Monoidal.Product
-open Monoidal.Opposite
 
 /-- The composite wedge of `w : EndingWedge S e` with a natural transformation `γ : S ⟹ S'`. -/
 def compEndingWedgeNatTrans

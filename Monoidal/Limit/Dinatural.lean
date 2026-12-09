@@ -42,9 +42,10 @@ This is Mac Lane's exact hexagon (1)!
 
 namespace Monoidal.Limit
 
+open Monoidal
 open Monoidal.Primitive
+open Monoidal.Functor
 open Monoidal.Product
-open Monoidal.Opposite
 
 /-- In `Cᵒᵖ × C`, arrow `(fᵒᵖ, 1_c) : (op c', c) ⟶ (op c, c)`. -/
 def dinatSourceLeft {C : Type u₁} [Category.{v₁} C] {c c' : C} (f : c ⟶ c') :

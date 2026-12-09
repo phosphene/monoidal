@@ -13,9 +13,10 @@ Chapter IX.8 ("Iterated Ends and Limits", pp. 230–232).
 
 namespace Monoidal.Limit
 
+open Monoidal
 open Monoidal.Primitive
+open Monoidal.Functor
 open Monoidal.Product
-open Monoidal.Opposite
 
 /-- A double ending wedge from `e : X` to `S : ((P × C)ᵒᵖ × (P × C)) ⥤ X`. -/
 structure DoubleEndingWedge

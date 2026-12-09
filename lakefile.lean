@@ -16,5 +16,4 @@ lean_exe «test-runner» where
   supportInterpreter := true
 
 require batteries from git "https://github.com/leanprover-community/batteries" @ "v4.36.0"
-require aesop from git "https://github.com/leanprover-community/aesop" @ "v4.36.0"
 require plausible from git "https://github.com/leanprover-community/plausible" @ "v4.36.0"

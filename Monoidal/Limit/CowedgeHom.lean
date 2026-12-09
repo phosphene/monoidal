@@ -14,9 +14,10 @@ Saunders Mac Lane (1971), *CWM*, Chapter IX.6 ("Coends", pp. 226–228).
 
 namespace Monoidal.Limit
 
+open Monoidal
 open Monoidal.Primitive
+open Monoidal.Functor
 open Monoidal.Product
-open Monoidal.Opposite
 
 /-- Morphism of starting cowedges: an arrow in `X` commuting with cowedge components. -/
 structure StartingCowedgeHom

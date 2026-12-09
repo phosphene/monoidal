@@ -28,7 +28,7 @@ structure Iso (C : Type u) [Quiver.{v} C] [HasId.{v} C] [HasComp.{v} C] (X Y : C
   hom_inv_id : hom ≫ inv = 𝟙 X
   inv_hom_id : inv ≫ hom = 𝟙 Y
 
-infix:50 " ≅ " => Iso _
+scoped infix:50 " ≅ " => Iso _
 
 /-- The identity isomorphism on any object. -/
 def Iso.refl {C : Type u} [Quiver.{v} C] [HasId.{v} C] [HasComp.{v} C] [IsUnital.{v} C] (X : C) : Iso C X X where

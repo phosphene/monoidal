@@ -40,9 +40,9 @@ jobs:
         run: |
           lake update -v || true
 
-      - name: Build Dependencies (Batteries, Aesop, Plausible)
+      - name: Build Dependencies (Batteries, Plausible)
         run: |
-          lake build batteries aesop plausible
+          lake build batteries plausible
 
       - name: Build Monoidal Library & Tests (Gate 2 Compiler Warnings as Error & Diamonds)
         run: |
