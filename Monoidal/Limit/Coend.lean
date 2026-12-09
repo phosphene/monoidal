@@ -13,8 +13,10 @@ Saunders Mac Lane (1971), *Categories for the Working Mathematician*, Chapter IX
 
 namespace Monoidal.Limit
 
+open Monoidal
 open Monoidal.Primitive
 open Monoidal.Morphism
+open Monoidal.Functor
 
 /-- Universal property of a Coend (Mac Lane IX.6, p. 226). -/
 structure IsCoend

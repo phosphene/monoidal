@@ -20,6 +20,6 @@ namespace Monoidal.Primitive
 class HasComp (Obj : Type u) [Quiver.{v} Obj] where
   comp : {X Y Z : Obj} → (Quiver.Hom X Y) → (Quiver.Hom Y Z) → (Quiver.Hom X Z)
 
-infixr:80 " ≫ " => HasComp.comp
+scoped infixr:80 " ≫ " => HasComp.comp
 
 end Monoidal.Primitive

@@ -5,6 +5,8 @@ import Monoidal.Limit.CowedgeHom
 import Monoidal.Limit.End
 import Monoidal.Limit.Coend
 import Monoidal.Limit.DoubleEndingWedge
+import Monoidal.Limit.ParamEnd
+import Monoidal.Limit.FubiniWedges
 import Monoidal.Limit.Fubini
 import Monoidal.Limit.NaturalTransformationEnd
 

@@ -67,4 +67,16 @@ theorem tensor_comp {B : Type u} [Quiver.{v} B] [HasId.{v} B] [HasComp.{v} B] [h
   rw [h_comp]
   exact h.tensor.map_comp (show (X, X') ⟶ (Y, Y') from ⟨f₁, g₁⟩) (show (Y, Y') ⟶ (Z, Z') from ⟨f₂, g₂⟩)
 
+/-- Left-whiskering composition: `(𝟙 X ⊗_hom g₁) ≫ (𝟙 X ⊗_hom g₂) = 𝟙 X ⊗_hom (g₁ ≫ g₂)`. -/
+theorem tensor_comp_id_left {B : Type u} [Category.{v} B] [HasTensor.{v} B]
+    {X Y₁ Y₂ Y₃ : B} (g₁ : Y₁ ⟶ Y₂) (g₂ : Y₂ ⟶ Y₃) :
+    (𝟙 X ⊗_hom (g₁ ≫ g₂)) = (𝟙 X ⊗_hom g₁) ≫ (𝟙 X ⊗_hom g₂) := by
+  rw [← tensor_comp, IsLeftUnital.id_comp]
+
+/-- Right-whiskering composition: `(f₁ ⊗_hom 𝟙 Y) ≫ (f₂ ⊗_hom 𝟙 Y) = (f₁ ≫ f₂) ⊗_hom 𝟙 Y`. -/
+theorem tensor_comp_id_right {B : Type u} [Category.{v} B] [HasTensor.{v} B]
+    {X₁ X₂ X₃ Y : B} (f₁ : X₁ ⟶ X₂) (f₂ : X₂ ⟶ X₃) :
+    ((f₁ ≫ f₂) ⊗_hom 𝟙 Y) = (f₁ ⊗_hom 𝟙 Y) ≫ (f₂ ⊗_hom 𝟙 Y) := by
+  rw [← tensor_comp, IsLeftUnital.id_comp]
+
 end Monoidal.Coherence

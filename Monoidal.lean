@@ -1,32 +1,27 @@
+import Monoidal.Ground
 import Monoidal.Primitive
 import Monoidal.Morphism
 import Monoidal.Functor
 import Monoidal.NatTrans
 import Monoidal.Product
+import Monoidal.Opposite
 import Monoidal.Coherence
 import Monoidal.InternalMonoid
 import Monoidal.Action
-import Monoidal.Simplicial
 import Monoidal.Category
-import Monoidal.Preorder
-import Monoidal.Opposite
 import Monoidal.Limit
+import Monoidal.Meta
+import Monoidal.Tactics
+import Monoidal.Model
+import Monoidal.Return
 
 /-!
 # Monoidal (Root Library Facade)
 
-Formalized monoidal category theory and special limits in Lean 4:
-- `Monoidal.Primitive`: Atomic categorical primitives (Quiver, HasId, HasComp, IsAssociative, IsUnital, Semicategory).
-- `Monoidal.Morphism`: Invertibility and cancellation (Iso, IsMono, IsEpi).
-- `Monoidal.Functor`: Prefunctors, Semifunctors, Functors, and functorial composition.
-- `Monoidal.NatTrans`: Natural transformations, vertical/horizontal composition, and the Godement Interchange 2-calculus.
-- `Monoidal.Product`: Product categories, Bifunctors, and Mac Lane factorization.
-- `Monoidal.Coherence`: Mac Lane Chapter VII Monoidal Categories (HasTensor, HasAssociator, HasUnitors, HasPentagon, HasTriangle, Kelly, BinaryWords).
-- `Monoidal.InternalMonoid`: Mac Lane Chapter VII §3 Internal Monoids (MonoidIn B, MonoidHom, Category (MonoidIn B), Forgetful Functor).
-- `Monoidal.Action`: Mac Lane Chapter VII §4 Actions and Modules (LeftAction, RightAction, LeftActionHom, Category (LeftAction M), Regular representations).
-- `Monoidal.Simplicial`: Mac Lane Chapter VII §5 The Simplicial Category Δ (SimplicialHom, delta, sigma, simplicial identities, ordinal addition bifunctor, universal monoid).
-- `Monoidal.Category`: Unified Category signatures, natural isomorphisms, and legacy MonoidalCategory facade.
-- `Monoidal.Preorder`: Thin categories, preorders, and ordered monoids.
-- `Monoidal.Opposite`: Opposite categories (Cᵒᵖ, op, unop, OpHom).
-- `Monoidal.Limit`: Mac Lane Chapter IX Special Limits (Filtered categories, Dinatural transformations, Wedges, Ends, Coends).
+100% standalone, 100% computable, 100% `scoped`-syntax formalization of Mac Lane's
+Monoidal Category Theory (Chapters VII, IX, XI) & Kelly's Coherence Reductions:
+- Tier I (`Monoidal.Ground`): Autonomous Order, Binary Word, Ordinal/Cosimplicial, and ZMod5/Mat2 algebra (zero category imports).
+- Tiers II–V: `Primitive`, `Morphism`, `Functor`, `NatTrans`, `Product`, `Opposite`, `Coherence` (Kelly 1964, Braided/Symmetric + Yang–Baxter, full syntactic Mac Lane Coherence), `InternalMonoid`, `Action`, `Limit` (Ends, Coends, ParamEnd, genuine Fubini).
+- Tier VI (`Monoidal.Model`, `Monoidal.Return`): Non-strict `TypeCart`, non-symmetric `BraidedZMod`, non-commutative `Mat2`, `Thin P`, `MonoidalCategory Simplex`, `universalMonoid : MonoidIn Simplex`, bundled `MonoidCat`/`PreorderCat` with `CoeSort`, and `NatTransEnd`.
+- Metaprogramming (`Monoidal.Meta`, `Monoidal.Tactics`): Compact `SimpleScopedEnvExtension` registry, opt-in `deriving HomExt`, and deterministic `scoped` micro-tactics.
 -/

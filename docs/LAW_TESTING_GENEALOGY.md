@@ -3,7 +3,7 @@
 ## Pure 7-Bit ASCII Architectural Reference
 **Author:** Phosphene Systems Research (Flow & Ed Phil)  
 **Status:** Living / Architectural Decision Record  
-**Target:** `phosphene/monoidal` (Lean 4.36.0, Lake 5.0.0, Batteries, Aesop, Plausible)
+**Target:** `phosphene/monoidal` (Lean 4.36.0, Lake 5.0.0; pure Lean core, Batteries & Plausible strictly in `Tests/`)
 
 ---
 
@@ -134,8 +134,9 @@ because neither language has an integrated proof kernel.
 In `phosphene/monoidal`, the epistemic situation is fundamentally different:
 1. **Theorems are Proven (Tiers 1, 4, 5):**
    In `Monoidal.Primitive`, `IsAssociative.assoc` is a machine-checked theorem.
-   In `Monoidal.Simplicial`, the cosimplicial identities (`delta_comp_delta`, `delta_sigma_same`,
-   `delta_sigma_succ`) are proved with **strictly zero axioms** (`sorryAx = 0`).
+   In `Monoidal.Ground.Ordinal`, all 5 cosimplicial identities (`delta_comp_delta`, `sigma_comp_sigma`,
+   `delta_sigma_lt`, `delta_sigma_same`, `delta_sigma_succ`, `delta_sigma_gt`) are proved with
+   **strictly zero forbidden axioms** (`sorryAx = 0`).
 2. **What Does Runtime Sampling Actually Test?**
    When `Plausible` samples random morphisms $f, g, h$ at runtime in `lake test`, it does not
    establish mathematical validity (which the kernel already settled). It verifies:
@@ -251,14 +252,14 @@ end Phosphene.Testing.Laws
 
 ### C. Composing Law Suites at the Call Site
 
-When testing a category (like `Nat` for $\Delta$, or `Product C D`), the test driver
+When testing a concrete category (like `Mat2Obj`), the test driver
 explicitly sequences the orthogonal law packets:
 
 ```lean
-def testSimplicialCategory (cfg : Plausible.Configuration) : IO Bool := do
-  let p1 ← lawsCheck (associativeLaws Nat) cfg
-  let p2 ← lawsCheck (leftUnitalLaws Nat) cfg
-  let p3 ← lawsCheck (rightUnitalLaws Nat) cfg
+def testMat2Category (cfg : Plausible.Configuration) : IO Bool := do
+  let p1 ← lawsCheck (associativeLaws Mat2Obj) cfg
+  let p2 ← lawsCheck (leftUnitalLaws Mat2Obj) cfg
+  let p3 ← lawsCheck (rightUnitalLaws Mat2Obj) cfg
   return p1 && p2 && p3
 ```
 
@@ -274,13 +275,15 @@ def testSimplicialCategory (cfg : Plausible.Configuration) : IO Bool := do
 In place of imperative mutation testing, algebraic independence of decomposed mixins is
 established by **formal counter-models** proved directly in the Lean 4 kernel:
 
-1. **`HasComp` Without `IsAssociative`:**
-   A 1-object quiver where arrows are `Int` and composition is subtraction ($x \ominus y = x - y$).
-   Proves: `HasComp Unit ∧ ¬(IsAssociative Unit)`.
-2. **`HasId + HasComp` Left-Unital But Not Right-Unital:**
-   A 1-object quiver where composition is projection to the second argument ($f \gg g = g$) and
+1. **`HasComp` Without `IsAssociative` (`SubMagmaObj`):**
+   A 1-object wrapper quiver where arrows are `Int` and composition is subtraction ($x \ominus y = x - y$).
+   Proves: `HasComp SubMagmaObj` alongside `¬ IsAssociative`.
+2. **`HasId + HasComp` Left-Unital But Not Right-Unital (`RightProjObj`):**
+   A 1-object wrapper quiver where composition is projection to the second argument ($f \gg g = g$) and
    identity is $0$. Then $0 \gg g = g$ (left unital), but $f \gg 0 = 0 \ne f$ (not right unital).
-   Proves: `IsLeftUnital Unit ∧ ¬(IsRightUnital Unit)`.
+   Proves: `IsLeftUnital RightProjObj` alongside `¬ IsRightUnital`.
+   (Plus 5 further separating models in `Tests/Models/Independence.lean` covering right-without-left unitality,
+   associator without Pentagon, unitors without Triangle, braided without symmetric, and non-filtered categories.)
 
 These counter-models guarantee that our fine-grained typeclasses are non-vacuous,
 strictly independent, and minimal.

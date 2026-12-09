@@ -79,9 +79,4 @@ structure MonoidIn (B : Type u) [Category.{v} B] [HasTensor.{v} B]
   left_unit : (unit ⊗_hom 𝟙 carrier) ≫ mul = (HasUnitors.leftUnitor carrier).hom
   right_unit : (𝟙 carrier ⊗_hom unit) ≫ mul = (HasUnitors.rightUnitor carrier).hom
 
-/-- Notation: `M.M` for carrier object. -/
-instance (B : Type u) [Category.{v} B] [HasTensor.{v} B]
-    [HasAssociator.{v} B] [HasUnitors.{v} B] : CoeSort (MonoidIn B) B where
-  coe M := M.carrier
-
 end Monoidal.InternalMonoid

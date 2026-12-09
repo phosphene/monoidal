@@ -25,10 +25,11 @@ We write:
 
 namespace Monoidal.Limit
 
+open Monoidal
 open Monoidal.Primitive
 open Monoidal.Morphism
+open Monoidal.Functor
 open Monoidal.Product
-open Monoidal.Opposite
 
 /-- Universal property of an End (Mac Lane IX.5, p. 222). -/
 structure IsEnd

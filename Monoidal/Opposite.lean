@@ -25,7 +25,7 @@ open Monoidal.Primitive
 structure Opposite (C : Type u) where
   unop : C
 
-postfix:max "ᵒᵖ" => Opposite
+scoped postfix:max "ᵒᵖ" => Opposite
 
 /-- Inject an object into the opposite category. -/
 def op {C : Type u} (x : C) : Cᵒᵖ := ⟨x⟩

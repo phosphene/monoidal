@@ -1,4 +1,5 @@
 import Monoidal.Morphism.Iso
+import Monoidal.Morphism.IsoCancel
 import Monoidal.Morphism.Mono
 import Monoidal.Morphism.Epi
 

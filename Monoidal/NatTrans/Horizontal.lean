@@ -33,7 +33,7 @@ def hcomp {C : Type u₁} [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v₁} C]
     rw [β.naturality (G.map f)]
     rw [← IsAssociative.assoc]
 
-infixr:75 " ⊛ " => hcomp
+scoped infixr:75 " ⊛ " => hcomp
 
 /-- Godement commutativity identity: both paths around the Godement square coincide. -/
 theorem godement_square {C : Type u₁} [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v₁} C]

@@ -44,7 +44,7 @@ structure NatTrans {C : Type u₁} [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{
     (F G : C ⥤ D) extends Components F G where
   naturality : ∀ {X Y : C} (f : X ⟶ Y), F.map f ≫ app Y = app X ≫ G.map f
 
-infixr:25 " ⟹ " => NatTrans
+scoped infixr:25 " ⟹ " => NatTrans
 
 instance {C : Type u₁} [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v₁} C]
     {D : Type u₂} [Quiver.{v₂} D] [HasId.{v₂} D] [HasComp.{v₂} D]

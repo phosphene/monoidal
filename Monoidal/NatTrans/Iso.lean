@@ -40,7 +40,7 @@ structure NatIso {C : Type u₁} [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v�
   hom_inv_id : ∀ (X : C), trans.app X ≫ invTrans.app X = 𝟙 (F.obj X)
   inv_hom_id : ∀ (X : C), invTrans.app X ≫ trans.app X = 𝟙 (G.obj X)
 
-infix:50 " ≅_nat " => NatIso
+scoped infix:50 " ≅_nat " => NatIso
 
 /-- Given a natural transformation whose components are isomorphisms, the inverse components
 automatically satisfy the naturality square. -/

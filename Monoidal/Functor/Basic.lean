@@ -32,7 +32,7 @@ structure Functor (C : Type u₁) [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v
   map_comp : ∀ {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z),
     map (f ≫ g) = map f ≫ map g
 
-infixr:26 " ⥤ " => Functor
+scoped infixr:26 " ⥤ " => Functor
 
 instance {C : Type u₁} [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v₁} C]
     {D : Type u₂} [Quiver.{v₂} D] [HasId.{v₂} D] [HasComp.{v₂} D]
@@ -61,6 +61,6 @@ def comp {C : Type u₁} [Quiver.{v₁} C] [HasId.{v₁} C] [HasComp.{v₁} C]
   map_id X := by rw [F.map_id, G.map_id]
   map_comp f g := by rw [F.map_comp, G.map_comp]
 
-infixr:80 " ⋙ " => comp
+scoped infixr:80 " ⋙ " => comp
 
 end Monoidal.Functor
