@@ -7,6 +7,7 @@ import Monoidal.Coherence.Kelly
 import Monoidal.Coherence.Basic
 import Monoidal.Coherence.BinaryWords
 import Monoidal.Coherence.Braiding
+import Monoidal.Coherence.Symmetric
 
 /-!
 # Monoidal.Coherence (Mac Lane Chapter VII and XI Coherence Foundation)
@@ -20,5 +21,6 @@ This module gathers:
 - `Monoidal.Coherence.Kelly`: Kelly's theorem showing second unitor triangle is redundant.
 - `Monoidal.Coherence.Basic`: Canonical `MonoidalCategory` class unifying the mixins.
 - `Monoidal.Coherence.BinaryWords`: Free monoidal category $\mathcal{W}$ and syntactic coherence.
-- `Monoidal.Coherence.Braiding`: Braided and Symmetric Monoidal Categories, Joyal-Street hexagons (CWM XI.1).
+- `Monoidal.Coherence.Braiding`: Braided monoidal categories and Joyal-Street hexagons (CWM XI.1).
+- `Monoidal.Coherence.Symmetric`: Symmetric monoidal categories and symmetry laws (CWM VII.7 & XI.1).
 -/

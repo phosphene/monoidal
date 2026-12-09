@@ -1,4 +1,6 @@
 import Monoidal.Coherence.BinaryWords.Syntax
+import Monoidal.Coherence.BinaryWords.Category
+import Monoidal.Coherence.BinaryWords.TensorStructure
 import Monoidal.Coherence.BinaryWords.FreeCategory
 import Monoidal.Coherence.BinaryWords.Evaluation
 
@@ -12,7 +14,8 @@ import Monoidal.Coherence.BinaryWords.Evaluation
 
 ## Module Layout
 - `Syntax`: Inductive `Word` syntax (`unit`, `var`, `tensor`), `length`, `rank`, and `leftNormalForm`.
-- `FreeCategory`: Construction of $\mathcal{W}$ with unique morphisms between words of equal length,
-  and proof of `coherence_diagram_commutes`.
+- `Category`: Thin category structure `WordHom` where unique arrow exists iff lengths match.
+- `TensorStructure`: Bifunctor `wordTensor` and `HasTensor` instance.
+- `FreeCategory`: Monoidal category instance on $\mathcal{W}$ and `coherence_diagram_commutes`.
 - `Evaluation`: Functorial substitution $w \mapsto w_b$ for any object $b$ in a monoidal category $\mathcal{B}$.
 -/
